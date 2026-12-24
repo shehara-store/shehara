@@ -334,7 +334,7 @@ export function CategoryStrip() {
                         group-hover:scale-105
                         ${
                           orange
-                            ? "border-[#D65A31]/15 bg-[#D65A31]/10 text-[#D65A31]"
+                            ? "border-[#E5A93B]/15 bg-[#E5A93B]/10 text-[#E5A93B]"
                             : "border-[#0E4D64]/12 bg-[#0E4D64]/7 text-[#0E4D64]"
                         }
                       `}
@@ -397,7 +397,7 @@ export function CategoryStrip() {
             start-0
             w-8
             bg-gradient-to-r
-            from-[#FAF9F6]
+            from-[#F8F9FA]
             to-transparent
             dark:from-[#071B24]
           "
@@ -412,7 +412,7 @@ export function CategoryStrip() {
             end-0
             w-8
             bg-gradient-to-l
-            from-[#FAF9F6]
+            from-[#F8F9FA]
             to-transparent
             dark:from-[#071B24]
           "

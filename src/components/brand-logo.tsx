@@ -1,8 +1,4 @@
-import {
-  useEffect,
-  useState,
-  type SyntheticEvent,
-} from "react";
+import { useEffect, useState } from "react";
 
 import {
   getBranding,
@@ -10,11 +6,15 @@ import {
   type BrandingSettings,
 } from "@/lib/branding";
 
-const LOCAL_LOGO = "/logo.png";
-const ALTERNATE_LOCAL_LOGO = "/shehara-logo.png";
+/** الشعار الكامل على خلفية بترولية (الصورة الأولى المعتمدة). */
+const LOGO_DARK = "/logo.png";
+/** الشعار الكامل على خلفية فاتحة (الصورة الثانية المعتمدة). */
+const LOGO_LIGHT = "/logo-light.png";
+/** رمز الحقيبة فقط للمساحات الصغيرة. */
+const MARK_LIGHT = "/logo-mark.png";
+const MARK_DARK = "/icon-192.png";
 
-const LEGACY_STORAGE_PATH =
-  "/storage/v1/object/public/branding/site/";
+const LEGACY_STORAGE_PATH = "/storage/v1/object/public/branding/site/";
 
 type BrandLogoProps = {
   size?: number;
@@ -24,16 +24,17 @@ type BrandLogoProps = {
   variant?: "default" | "header" | "sidebar" | "auth";
 };
 
-function sanitizeLogoSource(
-  source: string | null | undefined,
-): string {
+/** يعيد رابطًا مخصصًا رفعته الإدارة، أو null لاستخدام شعار الهوية المعتمد. */
+function customSource(source: string | null | undefined): string | null {
   const value = typeof source === "string" ? source.trim() : "";
 
   if (
     !value ||
-    value.includes(LEGACY_STORAGE_PATH)
+    value.includes(LEGACY_STORAGE_PATH) ||
+    value === LOGO_DARK ||
+    value === LOGO_LIGHT
   ) {
-    return LOCAL_LOGO;
+    return null;
   }
 
   return value;
@@ -46,109 +47,61 @@ export function BrandLogo({
   priority = false,
   variant = "default",
 }: BrandLogoProps) {
-  const [branding, setBranding] = useState<BrandingSettings>(
-    getBranding(),
-  );
+  const [branding, setBranding] = useState<BrandingSettings>(getBranding());
 
   useEffect(() => {
     const unsubscribe = subscribeBranding(setBranding);
-
     return () => {
       unsubscribe();
     };
   }, []);
 
-  const configuredSource =
+  const configured =
     variant === "sidebar"
       ? branding.sidebar_logo_url
       : variant === "auth"
         ? branding.auth_logo_url
         : branding.header_logo_url;
 
-  const initialSource = sanitizeLogoSource(configuredSource);
+  const custom = customSource(configured);
+  const safeSize = Math.max(24, Math.round(size));
+  const small = safeSize <= 72;
 
-  const [src, setSrc] = useState(initialSource);
+  const lightSrc = custom ?? (small ? (variant === "header" ? MARK_LIGHT : MARK_DARK) : LOGO_LIGHT);
+  const darkSrc = custom ?? (small ? MARK_DARK : LOGO_DARK);
 
-  useEffect(() => {
-    setSrc(initialSource);
-  }, [initialSource]);
-
-  const handleImageError = (
-    event: SyntheticEvent<HTMLImageElement>,
-  ) => {
-    const image = event.currentTarget;
-    const failedSource = image.getAttribute("src");
-
-    if (
-      failedSource !== LOCAL_LOGO &&
-      failedSource !== ALTERNATE_LOCAL_LOGO
-    ) {
-      setSrc(LOCAL_LOGO);
-      return;
-    }
-
-    if (failedSource === LOCAL_LOGO) {
-      setSrc(ALTERNATE_LOCAL_LOGO);
-      return;
-    }
-
-    image.style.visibility = "hidden";
+  const imageProps = {
+    alt: "شعار شهارة ستور SHEHARA STORE",
+    width: safeSize,
+    height: safeSize,
+    loading: priority ? ("eager" as const) : ("lazy" as const),
+    fetchPriority: priority ? ("high" as const) : ("auto" as const),
+    decoding: "async" as const,
+    draggable: false,
   };
 
-  const safeSize = Math.max(24, Math.round(size));
+  const imageClass = "relative z-10 h-full w-full shrink-0 select-none object-contain";
 
   return (
     <span
-      className={[
-        "relative inline-flex shrink-0 items-center justify-center",
-        className,
-      ].join(" ")}
-      style={{
-        width: safeSize,
-        height: safeSize,
-      }}
+      className={["relative inline-flex shrink-0 items-center justify-center", className].join(" ")}
+      style={{ width: safeSize, height: safeSize }}
     >
       {decorative ? (
         <span
           aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute
-            -inset-1
-            rounded-2xl
-            border
-            border-[#D65A31]/25
-          "
+          className="pointer-events-none absolute -inset-1 rounded-2xl border border-accent-solid/25"
         />
       ) : null}
 
-      <img
-        src={src}
-        alt="شعار شهارة SHEHARA"
-        width={safeSize}
-        height={safeSize}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
-        draggable={false}
-        onError={handleImageError}
-        onContextMenu={(event) => {
-          event.preventDefault();
-        }}
-        onDragStart={(event) => {
-          event.preventDefault();
-        }}
-        className="
-          relative
-          z-10
-          h-full
-          w-full
-          shrink-0
-          select-none
-          object-contain
-          [-webkit-user-drag:none]
-        "
-      />
+      {lightSrc === darkSrc ? (
+        <img {...imageProps} src={lightSrc} className={imageClass} />
+      ) : (
+        <>
+          <img {...imageProps} src={lightSrc} className={`${imageClass} dark:hidden`} />
+          <img {...imageProps} src={darkSrc} alt="" aria-hidden="true" className={`${imageClass} hidden dark:block`} />
+        </>
+      )}
     </span>
   );
 }

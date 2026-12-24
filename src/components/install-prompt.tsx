@@ -60,7 +60,7 @@ export function InstallPrompt() {
             await evt.userChoice;
             close();
           }}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-solid py-3 text-sm font-black text-primary-foreground active:scale-[0.98]"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-solid py-3 text-sm font-black text-accent-solid-foreground active:scale-[0.98]"
         >
           <Download className="h-4 w-4" /> تثبيت التطبيق
         </button>

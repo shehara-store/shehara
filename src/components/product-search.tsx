@@ -192,7 +192,7 @@ export function ProductSearch({
         <div className="border-b border-border/70 px-4 pb-3 pt-3 sm:px-5 sm:pb-4 sm:pt-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[9px] font-black tracking-[.16em] text-[#D65A31]">
+              <p className="text-[9px] font-black tracking-[.16em] text-[#E5A93B]">
                 SHEHARA SEARCH
               </p>
               <h2 className="mt-1 text-lg font-black text-[#0E4D64] dark:text-white">
@@ -207,7 +207,7 @@ export function ProductSearch({
                 grid h-10 w-10 shrink-0 place-items-center rounded-xl
                 bg-muted text-muted-foreground transition-colors
                 hover:bg-muted/70 focus-visible:outline-none
-                focus-visible:ring-2 focus-visible:ring-[#D65A31]/50
+                focus-visible:ring-2 focus-visible:ring-[#E5A93B]/50
                 active:scale-95
               "
             >
@@ -244,7 +244,7 @@ export function ProductSearch({
               {loading ? (
                 <Loader2
                   aria-label="جارٍ البحث"
-                  className="h-5 w-5 shrink-0 animate-spin text-[#D65A31]"
+                  className="h-5 w-5 shrink-0 animate-spin text-[#E5A93B]"
                 />
               ) : query ? (
                 <button
@@ -258,7 +258,7 @@ export function ProductSearch({
                     grid h-9 w-9 shrink-0 place-items-center rounded-xl
                     text-muted-foreground hover:bg-black/5
                     focus-visible:outline-none focus-visible:ring-2
-                    focus-visible:ring-[#D65A31]/50
+                    focus-visible:ring-[#E5A93B]/50
                   "
                 >
                   <X className="h-4 w-4" />
@@ -276,7 +276,7 @@ export function ProductSearch({
           {!query.trim() ? (
             <div className="p-2">
               <div className="mb-3 flex items-center gap-2">
-                <Clock3 className="h-4 w-4 text-[#D65A31]" />
+                <Clock3 className="h-4 w-4 text-[#E5A93B]" />
                 <span className="text-xs font-black">عمليات البحث الأخيرة</span>
               </div>
               {recentRows.length ? (
@@ -290,7 +290,7 @@ export function ProductSearch({
                         rounded-full border border-border px-3 py-2
                         text-[11px] font-bold transition-colors
                         hover:bg-muted focus-visible:outline-none
-                        focus-visible:ring-2 focus-visible:ring-[#D65A31]/50
+                        focus-visible:ring-2 focus-visible:ring-[#E5A93B]/50
                         active:scale-95
                       "
                     >
@@ -300,7 +300,7 @@ export function ProductSearch({
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-border p-8 text-center">
-                  <Sparkles className="mx-auto h-5 w-5 text-[#D65A31]" />
+                  <Sparkles className="mx-auto h-5 w-5 text-[#E5A93B]" />
                   <p className="mt-2 text-xs text-muted-foreground">
                     اكتب اسم المنتج لتظهر الاقتراحات مباشرة.
                   </p>
@@ -317,7 +317,7 @@ export function ProductSearch({
                   mx-auto mt-3 flex min-h-10 items-center gap-2 rounded-xl
                   bg-[#0E4D64] px-4 py-2 text-[11px] font-black text-white
                   focus-visible:outline-none focus-visible:ring-2
-                  focus-visible:ring-[#D65A31]/60
+                  focus-visible:ring-[#E5A93B]/60
                 "
               >
                 متابعة البحث <ArrowLeft className="h-4 w-4" />
@@ -338,7 +338,7 @@ export function ProductSearch({
                     group flex items-center gap-3 rounded-2xl p-2.5
                     transition-colors hover:bg-[#0E4D64]/[.045]
                     focus-visible:outline-none focus-visible:ring-2
-                    focus-visible:ring-inset focus-visible:ring-[#D65A31]/50
+                    focus-visible:ring-inset focus-visible:ring-[#E5A93B]/50
                   "
                 >
                   <ProductImage
@@ -362,7 +362,7 @@ export function ProductSearch({
                   </div>
                   <ArrowLeft
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-[#D65A31]"
+                    className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-[#E5A93B]"
                   />
                 </Link>
               ))}
@@ -374,7 +374,7 @@ export function ProductSearch({
                   rounded-2xl bg-[#0E4D64] px-3 text-xs font-black text-white
                   transition-colors hover:bg-[#0A3D50] active:scale-[.99]
                   focus-visible:outline-none focus-visible:ring-2
-                  focus-visible:ring-[#D65A31]/60 focus-visible:ring-offset-2
+                  focus-visible:ring-[#E5A93B]/60 focus-visible:ring-offset-2
                 "
               >
                 عرض كل النتائج عن «{query.trim()}»
@@ -404,8 +404,8 @@ export function ProductSearch({
                 type="button"
                 onClick={() => submit()}
                 className="
-                  mt-4 min-h-10 rounded-xl bg-[#D65A31] px-4 py-2.5
-                  text-[11px] font-black text-white
+                  mt-4 min-h-10 rounded-xl bg-[#E5A93B] px-4 py-2.5
+                  text-[11px] font-black text-accent-solid-foreground
                   focus-visible:outline-none focus-visible:ring-2
                   focus-visible:ring-[#0E4D64]/50 focus-visible:ring-offset-2
                 "

@@ -16,27 +16,27 @@
 
   /* Brand palette */
   --brand-primary: #0e4d64;
-  --brand-primary-deep: #071b24;
-  --brand-accent: #d65a31;
-  --brand-accent-deep: #b74624;
+  --brand-primary-deep: #0a3d50;
+  --brand-accent: #e5a93b;
+  --brand-accent-deep: #9a650f;
 
   /* Backward-compatible names used by existing components */
   --brand-burgundy: #0e4d64 !important;
-  --brand-burgundy-deep: #071b24 !important;
+  --brand-burgundy-deep: #0a3d50 !important;
   --brand-burgundy-soft: #0e5a75 !important;
   --brand-burgundy-light: #26718a !important;
 
-  --brand-gold: #d65a31 !important;
-  --brand-gold-deep: #b74624 !important;
-  --brand-gold-soft: #e98261 !important;
-  --brand-gold-pale: #ffe9df !important;
+  --brand-gold: #e5a93b !important;
+  --brand-gold-deep: #9a650f !important;
+  --brand-gold-soft: #efbe6e !important;
+  --brand-gold-pale: #fbebcb !important;
 
-  --brand-cream: #ffffff !important;
-  --brand-paper: #f3f6f8 !important;
+  --brand-cream: #f8f9fa !important;
+  --brand-paper: #f1f4f6 !important;
   --brand-paper-deep: #e3edf1 !important;
 
   /* Semantic tokens */
-  --background: #f3f6f8 !important;
+  --background: #f8f9fa !important;
   --foreground: #0a1f29 !important;
 
   --card: #ffffff !important;
@@ -54,21 +54,21 @@
   --muted: #eaf0f3 !important;
   --muted-foreground: #4a6876 !important;
 
-  --accent: #ffe9df !important;
-  --accent-foreground: #b74624 !important;
+  --accent: #fbebcb !important;
+  --accent-foreground: #0e4d64 !important;
 
   --destructive: #b42318 !important;
   --destructive-foreground: #ffffff !important;
 
   --border: #e3edf1 !important;
   --input: #d4e1e7 !important;
-  --ring: #d65a31 !important;
+  --ring: #e5a93b !important;
 
   /* Charts */
   --chart-1: #0e4d64 !important;
-  --chart-2: #d65a31 !important;
+  --chart-2: #e5a93b !important;
   --chart-3: #0e5a75 !important;
-  --chart-4: #e98261 !important;
+  --chart-4: #efbe6e !important;
   --chart-5: #4a6876 !important;
 
   /* Sidebar */
@@ -79,11 +79,11 @@
   --sidebar-accent: #e3edf1 !important;
   --sidebar-accent-foreground: #0e4d64 !important;
   --sidebar-border: #e3edf1 !important;
-  --sidebar-ring: #d65a31 !important;
+  --sidebar-ring: #e5a93b !important;
 
   /* Existing solid-accent aliases */
-  --accent-solid: #d65a31 !important;
-  --accent-solid-foreground: #ffffff !important;
+  --accent-solid: #e5a93b !important;
+  --accent-solid-foreground: #12262e !important;
   --brand-soft: #e3edf1 !important;
 
   /* Typography */
@@ -100,7 +100,8 @@
     0 10px 24px rgb(1 43 59 / 14%);
 
   --shehara-focus:
-    0 0 0 3px rgb(247 77 6 / 25%);
+    
+    0 0 0 3px rgb(229 169 59 / 30%);
 
   --brand-watermark-opacity: 0.035;
   --brand-architecture-opacity: 0.025;
@@ -116,63 +117,67 @@
 .dark {
   color-scheme: dark;
 
-  --background: #071b24 !important;
+  --background: #0e4d64 !important;
   --foreground: #ffffff !important;
 
-  --card: #0e4d64 !important;
+  --card: #0b3f53 !important;
   --card-foreground: #ffffff !important;
 
-  --popover: #0e4d64 !important;
+  --popover: #0b3f53 !important;
   --popover-foreground: #ffffff !important;
 
-  --primary: #0e5a75 !important;
+  --primary: #1b6f8c !important;
   --primary-foreground: #ffffff !important;
 
-  --secondary: #0e4b61 !important;
+  --secondary: #0b4257 !important;
   --secondary-foreground: #ffffff !important;
 
-  --muted: #0b4054 !important;
-  --muted-foreground: #a9c2cc !important;
+  --muted: #0b4257 !important;
+  --muted-foreground: #b8d0d9 !important;
 
-  --accent: #3d302b !important;
-  --accent-foreground: #ffb08e !important;
+  --accent: #3a2f14 !important;
+  --accent-foreground: #efbe6e !important;
 
   --destructive: #ef6b63 !important;
   --destructive-foreground: #ffffff !important;
 
-  --border: #0e5a75 !important;
-  --input: #20586b !important;
-  --ring: #d65a31 !important;
+  --border: #1d6079 !important;
+  --input: #23677f !important;
+  --ring: #e5a93b !important;
 
-  --chart-1: #0e5a75 !important;
-  --chart-2: #d65a31 !important;
+  --chart-1: #1b6f8c !important;
+  --chart-2: #e5a93b !important;
   --chart-3: #63a9c0 !important;
-  --chart-4: #ff9b73 !important;
+  --chart-4: #efbe6e !important;
   --chart-5: #a9c2cc !important;
 
-  --sidebar: #0e4d64 !important;
+  --sidebar: #0b3f53 !important;
   --sidebar-foreground: #ffffff !important;
-  --sidebar-primary: #0e5a75 !important;
+  --sidebar-primary: #1b6f8c !important;
   --sidebar-primary-foreground: #ffffff !important;
-  --sidebar-accent: #0e4b61 !important;
+  --sidebar-accent: #0b4257 !important;
   --sidebar-accent-foreground: #ffffff !important;
-  --sidebar-border: #0e5a75 !important;
-  --sidebar-ring: #d65a31 !important;
+  --sidebar-border: #1d6079 !important;
+  --sidebar-ring: #e5a93b !important;
 
-  --accent-solid: #d65a31 !important;
-  --accent-solid-foreground: #ffffff !important;
-  --brand-soft: #0e4b61 !important;
+  --accent-solid: #e5a93b !important;
+  --accent-solid-foreground: #12262e !important;
+  --brand-soft: #0b4257 !important;
 
-  --brand-primary: #0e5a75;
-  --brand-primary-deep: #071b24;
-  --brand-accent: #d65a31;
-  --brand-accent-deep: #ff9b73;
+  --brand-primary: #1b6f8c;
+  --brand-primary-deep: #0a3d50;
+  --brand-accent: #e5a93b;
+  --brand-accent-deep: #efbe6e;
 
   --shehara-shadow-soft:
     0 10px 24px rgb(0 0 0 / 18%);
 
   --shehara-focus:
-    0 0 0 3px rgb(247 77 6 / 32%);
+    
+    0 0 0 3px rgb(229 169 59 / 36%);
+
+  --brand-gold-deep: #e5a93b !important;
+  --brand-gold-pale: #3a2f14 !important;
 }
 
 /* =========================================================
@@ -182,8 +187,8 @@
 .shehara-app {
   --brand-primary: #0e4d64;
   --brand-primary-deep: #071b24;
-  --brand-accent: #d65a31;
-  --brand-accent-deep: #b74624;
+  --brand-accent: #e5a93b;
+  --brand-accent-deep: #b9831a;
 
   color-scheme: light;
 }
@@ -216,7 +221,7 @@
    ========================================================= */
 
 :focus-visible {
-  outline: 3px solid #d65a31 !important;
+  outline: 3px solid #e5a93b !important;
   outline-offset: 3px;
 }
 
@@ -225,17 +230,17 @@
 .shehara-app input:focus-visible,
 .shehara-app textarea:focus-visible,
 .shehara-app select:focus-visible {
-  outline: 3px solid #d65a31 !important;
+  outline: 3px solid #e5a93b !important;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgb(247 77 6 / 20%);
+  background: rgb(229 169 59 / 20%);
   color: #0a1f29;
 }
 
 .dark ::selection {
-  background: rgb(247 77 6 / 35%);
+  background: rgb(229 169 59 / 35%);
   color: #ffffff;
 }
 
@@ -269,11 +274,11 @@
 }
 
 .shehara-app [class*="text-[#E0B85C]"] {
-  color: #b74624 !important;
+  color: #9a650f !important;
 }
 
 .shehara-app [class*="border-[#E0B85C]"] {
-  border-color: rgb(247 77 6 / 24%) !important;
+  border-color: rgb(229 169 59 / 24%) !important;
 }
 
 .shehara-app [class*="border-[#4A1525]"] {
@@ -307,7 +312,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 body::-webkit-scrollbar-thumb:hover {
-  background: rgb(247 77 6 / 75%);
+  background: rgb(229 169 59 / 75%);
 }
 
 /* =========================================================
@@ -330,3 +335,13 @@ body::-webkit-scrollbar-thumb:hover {
 .shehara-app :is(h1,h2,h3,h4,h5,h6) { letter-spacing: 0; }
 .shehara-app :is(.text-\[9px\],.text-\[10px\]) { font-size: 12px; }
 .shehara-app .text-\[11px\] { font-size: 12px; }
+
+/* Gold is a fill colour. As text on light surfaces it needs the deeper ink; on petroleum surfaces it stays bright. */
+:root:not(.dark) :is(.text-accent-solid, [class~="text-[#E5A93B]"], [class~="text-[#e5a93b]"]) {
+  color: var(--brand-gold-deep);
+}
+:root:not(.dark) :is(.bg-primary, [class~="bg-[#0E4D64]"], [class~="bg-[#0e4d64]"], [class~="bg-[#0A2A38]"], [class~="bg-[#0a2a38]"], [data-surface="petrol"])
+  :is(.text-accent-solid, [class~="text-[#E5A93B]"], [class~="text-[#e5a93b]"]),
+:root:not(.dark) :is(.bg-primary, [class~="bg-[#0E4D64]"], [class~="bg-[#0e4d64]"]):is(.text-accent-solid, [class~="text-[#E5A93B]"], [class~="text-[#e5a93b]"]) {
+  color: var(--accent-solid);
+}

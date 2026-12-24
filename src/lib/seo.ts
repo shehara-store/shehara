@@ -18,7 +18,7 @@ export function buildHead(opts: {
     { property: "og:description", content: opts.description },
     { property: "og:type", content: opts.type ?? "website" },
     { property: "og:url", content: url },
-    { property: "og:site_name", content: "شهارة | SHEHARA" },
+    { property: "og:site_name", content: "شهارة ستور | SHEHARA STORE" },
     { property: "og:locale", content: "ar_YE" },
     { name: "twitter:card", content: opts.image ? "summary_large_image" : "summary" },
     { name: "twitter:title", content: opts.title },
@@ -56,7 +56,7 @@ export function productLd(id: string, d: SeoData) {
     description: d.description,
     ...(d.image ? { image: [d.image] } : {}),
     url: `${SITE}/product/${id}`,
-    brand: { "@type": "Brand", name: "شهارة" },
+    brand: { "@type": "Brand", name: "شهارة ستور" },
     offers: {
       "@type": "Offer",
       priceCurrency: "YER",

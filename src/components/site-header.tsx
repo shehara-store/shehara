@@ -116,7 +116,7 @@ export function SiteHeader() {
 
               <Link
                 to="/"
-                aria-label="شهارة - الصفحة الرئيسية"
+                aria-label="شهارة ستور - الصفحة الرئيسية"
                 className="
                   flex min-w-0 items-center gap-2 rounded-xl outline-none
                   focus-visible:ring-2 focus-visible:ring-accent-solid/60
@@ -139,16 +139,16 @@ export function SiteHeader() {
 
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm font-black leading-5 text-foreground dark:text-foreground sm:text-base">
-                    شهارة
+                    شهارة ستور
                   </span>
                   <span
                     dir="ltr"
                     className="truncate text-[9px] font-extrabold tracking-[0.13em] text-accent-solid sm:text-[10px]"
                   >
-                    SHEHARA
+                    SHEHARA STORE
                   </span>
                   <span className="hidden text-[10px] font-medium leading-4 text-[color:var(--muted-foreground)] sm:block">
-                    تسوّق بلا حدود
+                    تسوق بلا حدود .. بضمان مباشر
                   </span>
                 </span>
               </Link>

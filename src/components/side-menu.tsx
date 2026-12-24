@@ -64,7 +64,7 @@ export function SideMenu() {
       />
 
       <aside className="relative z-10 flex h-[100dvh] w-[88vw] max-w-[350px] flex-col overflow-hidden border-s border-[#0E4D64]/[0.08] bg-[color:var(--background)] shadow-[18px_0_70px_-35px_rgba(7,27,36,0.7)]">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-[#0E4D64] via-[#D65A31] to-[#0E4D64]" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-[#0E4D64] via-[#E5A93B] to-[#0E4D64]" />
 
         <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-border/60 px-4 pt-[env(safe-area-inset-top)]">
           <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-3">
@@ -77,7 +77,7 @@ export function SideMenu() {
             </span>
           </Link>
 
-          <button type="button" aria-label="إغلاق" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-2xl border border-border/70 text-foreground hover:bg-accent hover:text-[#D65A31]">
+          <button type="button" aria-label="إغلاق" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-2xl border border-border/70 text-foreground hover:bg-accent hover:text-[#E5A93B]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -94,7 +94,7 @@ export function SideMenu() {
           <nav className="space-y-1.5" aria-label="روابط المتجر">
             {MAIN.map(({ to, label, Icon }) => (
               <Link key={to} to={to} onClick={() => setOpen(false)} className="group flex items-center gap-3 rounded-[1.15rem] border border-transparent px-3.5 py-3 text-sm font-bold text-foreground transition-all hover:border-[#0E4D64]/[0.07] hover:bg-[#0E4D64]/[0.045]">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#0E4D64]/[0.07] text-[#0E4D64] group-hover:bg-[#D65A31]/10 group-hover:text-[#D65A31] dark:text-[#8DC1CC]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#0E4D64]/[0.07] text-[#0E4D64] group-hover:bg-[#E5A93B]/10 group-hover:text-[#E5A93B] dark:text-[#8DC1CC]">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0 flex-1">{label}</span>
@@ -156,7 +156,7 @@ export function SideMenu() {
 
   return (
     <>
-      <button type="button" aria-label="فتح القائمة" aria-expanded={open} onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center rounded-2xl text-[#0E4D64] hover:bg-[#0E4D64]/[0.07] hover:text-[#D65A31] active:scale-95 dark:text-[#DDECF0]">
+      <button type="button" aria-label="فتح القائمة" aria-expanded={open} onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center rounded-2xl text-[#0E4D64] hover:bg-[#0E4D64]/[0.07] hover:text-[#E5A93B] active:scale-95 dark:text-[#DDECF0]">
         <Menu className="h-[21px] w-[21px]" strokeWidth={2.1} />
       </button>
       {mounted && menu ? createPortal(menu, document.body) : null}

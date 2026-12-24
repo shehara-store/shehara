@@ -36,7 +36,7 @@ function BrandLogo({ brand }: { brand: Brand }) {
         className="
           pointer-events-none absolute -end-8 -top-8
           h-20 w-20 rounded-full
-          bg-[#D65A31]/[0.07] blur-2xl
+          bg-[#E5A93B]/[0.07] blur-2xl
           transition-transform duration-500
           group-hover:scale-125
         "
@@ -86,10 +86,10 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
         bg-white p-2.5
         shadow-[0_12px_35px_-28px_rgba(14,77,100,0.7)]
         outline-none transition-all duration-300
-        hover:-translate-y-1 hover:border-[#D65A31]/25
+        hover:-translate-y-1 hover:border-[#E5A93B]/25
         hover:shadow-[0_22px_45px_-28px_rgba(14,77,100,0.72)]
         active:scale-[0.98]
-        focus-visible:ring-2 focus-visible:ring-[#D65A31]
+        focus-visible:ring-2 focus-visible:ring-[#E5A93B]
         dark:border-white/[0.07] dark:bg-[#0A2A38]
         sm:w-[188px]
       "
@@ -102,7 +102,7 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
           bg-[#0E4D64]/[0.035] blur-2xl
           transition-transform duration-500
           group-hover:scale-125
-          dark:bg-[#D65A31]/[0.025]
+          dark:bg-[#E5A93B]/[0.025]
         "
       />
 
@@ -115,7 +115,7 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
             place-items-center rounded-full
             bg-white/90 px-1.5 text-[8px] font-black
             text-[#0E4D64] shadow-sm backdrop-blur-md
-            dark:bg-[#0A2A38]/90 dark:text-[#D65A31]
+            dark:bg-[#0A2A38]/90 dark:text-[#E5A93B]
           "
         >
           {String(index + 1).padStart(2, "0")}
@@ -126,7 +126,7 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
             absolute end-2 top-2 grid h-6 w-6 place-items-center
             rounded-full bg-[#0E4D64]/[0.07]
             text-[#0E4D64]
-            dark:bg-white/[0.06] dark:text-[#D65A31]
+            dark:bg-white/[0.06] dark:text-[#E5A93B]
           "
           title="ماركة"
         >
@@ -141,7 +141,7 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
               truncate text-[12px] font-black
               text-[#17333D] transition-colors
               group-hover:text-[#0E4D64]
-              dark:text-white dark:group-hover:text-[#D65A31]
+              dark:text-white dark:group-hover:text-[#E5A93B]
             "
           >
             {brand.name}
@@ -158,8 +158,8 @@ function BrandCard({ brand, index }: { brand: Brand; index: number }) {
             bg-[#F3F7F8] text-[#0E4D64]
             transition-all duration-300
             group-hover:bg-[#0E4D64] group-hover:text-white
-            dark:bg-white/[0.06] dark:text-[#D65A31]
-            dark:group-hover:bg-[#D65A31] dark:group-hover:text-white
+            dark:bg-white/[0.06] dark:text-[#E5A93B]
+            dark:group-hover:bg-[#E5A93B] dark:group-hover:text-white
           "
         >
           <ChevronLeft className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export function BrandsSection() {
           pointer-events-none absolute -start-20 -top-20
           h-44 w-44 rounded-full
           bg-[#0E4D64]/[0.045] blur-3xl
-          dark:bg-[#D65A31]/[0.025]
+          dark:bg-[#E5A93B]/[0.025]
         "
       />
 
@@ -228,7 +228,7 @@ export function BrandsSection() {
           <div
             className="
               mb-1.5 flex items-center gap-2
-              text-[10px] font-black text-[#D65A31]
+              text-[10px] font-black text-[#E5A93B]
             "
           >
             <Store className="h-3.5 w-3.5" />
@@ -258,7 +258,7 @@ export function BrandsSection() {
             text-[10px] font-black
             text-[#0E4D64] transition-colors
             hover:bg-[#0E4D64]/[0.06]
-            dark:text-[#D65A31]
+            dark:text-[#E5A93B]
           "
         >
           كل الماركات

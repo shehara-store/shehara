@@ -168,7 +168,7 @@ function VendorPage() {
             </div>
 
             <section className="relative mt-1 overflow-hidden sm:mx-5 sm:rounded-[2rem]">
-              <div className="relative aspect-[16/7] max-h-[260px] min-h-[165px] overflow-hidden bg-[radial-gradient(circle_at_70%_25%,rgba(214,90,49,.38),transparent_28%),linear-gradient(135deg,#082B39,#0E4D64_55%,#D65A31)]">
+              <div className="relative aspect-[16/7] max-h-[260px] min-h-[165px] overflow-hidden bg-[radial-gradient(circle_at_70%_25%,rgba(229,169,59,.38),transparent_28%),linear-gradient(135deg,#082B39,#0E4D64_55%,#E5A93B)]">
                 {vendor?.cover_image_url ? (
                   <img
                     src={vendor.cover_image_url}
@@ -292,13 +292,13 @@ function VendorPage() {
                   onClick={() => setActiveTab("summary")}
                   className={`relative h-12 px-2 text-[13px] font-black transition-colors sm:h-14 sm:text-sm ${
                     activeTab === "summary"
-                      ? "text-[#D65A31]"
+                      ? "text-[#E5A93B]"
                       : "text-white/70 hover:text-white"
                   }`}
                 >
                   ملخص
                   {activeTab === "summary" ? (
-                    <span className="absolute inset-x-1 bottom-0 h-1 rounded-full bg-[#D65A31]" />
+                    <span className="absolute inset-x-1 bottom-0 h-1 rounded-full bg-[#E5A93B]" />
                   ) : null}
                 </button>
 
@@ -307,7 +307,7 @@ function VendorPage() {
                   onClick={() => setActiveTab("products")}
                   className={`relative h-12 px-2 text-[13px] font-black transition-colors sm:h-14 sm:text-sm ${
                     activeTab === "products"
-                      ? "text-[#D65A31]"
+                      ? "text-[#E5A93B]"
                       : "text-white/70 hover:text-white"
                   }`}
                 >
@@ -316,7 +316,7 @@ function VendorPage() {
                     ({productCount})
                   </span>
                   {activeTab === "products" ? (
-                    <span className="absolute inset-x-1 bottom-0 h-1 rounded-full bg-[#D65A31]" />
+                    <span className="absolute inset-x-1 bottom-0 h-1 rounded-full bg-[#E5A93B]" />
                   ) : null}
                 </button>
               </div>
@@ -367,7 +367,7 @@ function VendorPage() {
 
                     <button
                       type="button"
-                      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#D65A31] text-white shadow-sm sm:h-12 sm:w-12"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#E5A93B] text-accent-solid-foreground shadow-sm sm:h-12 sm:w-12"
                       aria-label="خيارات المنتجات"
                     >
                       <SlidersHorizontal className="h-4 w-4" />
@@ -433,7 +433,7 @@ function StatCard({
   return (
     <div className="rounded-2xl border border-[#0E4D64]/10 bg-white p-3.5 shadow-sm dark:border-white/[0.06] dark:bg-[#171717] sm:p-4">
       <div className="flex items-center gap-2.5 sm:gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0E4D64]/10 text-[#0E4D64] dark:bg-[#D65A31]/10 dark:text-[#D65A31] sm:h-11 sm:w-11 sm:rounded-2xl">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0E4D64]/10 text-[#0E4D64] dark:bg-[#E5A93B]/10 dark:text-[#E5A93B] sm:h-11 sm:w-11 sm:rounded-2xl">
           {icon}
         </span>
         <div className="min-w-0">

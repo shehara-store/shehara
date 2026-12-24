@@ -21,13 +21,13 @@
    ========================================================= */
 
 .shehara-app {
-  --shehara-blue: #05465f;
-  --shehara-blue-deep: #033b50;
+  --shehara-blue: #0e4d64;
+  --shehara-blue-deep: #0a3d50;
   --shehara-blue-soft: #0b5b78;
 
-  --shehara-orange: #cd562b;
-  --shehara-orange-deep: #a94320;
-  --shehara-orange-soft: #e9825c;
+  --shehara-orange: #e5a93b;
+  --shehara-orange-deep: #c98a1e;
+  --shehara-orange-soft: #efbe6e;
 
   --shehara-white: #ffffff;
   --shehara-surface: #fafcfd;
@@ -45,7 +45,7 @@
     0 18px 45px -28px rgb(5 70 95 / 40%);
 
   --shehara-focus:
-    0 0 0 3px rgb(205 86 43 / 18%);
+    0 0 0 3px rgb(229 169 59 / 18%);
 
   color-scheme: light;
 }
@@ -61,7 +61,7 @@
     0 18px 45px -28px rgb(0 0 0 / 65%);
 
   --shehara-focus:
-    0 0 0 3px rgb(205 86 43 / 25%);
+    0 0 0 3px rgb(229 169 59 / 25%);
 
   color-scheme: dark;
 }
@@ -137,7 +137,7 @@
  */
 
 .shehara-app header button:hover {
-  background-color: rgb(205 86 43 / 7%);
+  background-color: rgb(229 169 59 / 7%);
 }
 
 /* =========================================================

@@ -1,15 +1,15 @@
 {
-  "name": "متجر شهارة للتسوق | SHEHARA",
-  "short_name": "شهارة",
-  "description": "متجر شهارة للتسوق — تسوّق بلا حدود.",
+  "name": "شهارة ستور | SHEHARA STORE",
+  "short_name": "شهارة ستور",
+  "description": "تسوق بلا حدود .. بضمان مباشر",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FFFFFF",
-  "theme_color": "#013D52",
+  "background_color": "#0E4D64",
+  "theme_color": "#0E4D64",
   "categories": [
     "shopping",
     "business"

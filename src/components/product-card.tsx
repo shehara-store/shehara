@@ -218,8 +218,8 @@ export const ProductCard = memo(
                   rounded-full
                   bg-accent-solid px-2.5 py-1.5
                   text-[9px] font-black leading-none
-                  text-primary-foreground
-                  shadow-[0_7px_18px_-9px_rgba(214,90,49,0.95)]
+                  text-accent-solid-foreground
+                  shadow-[0_7px_18px_-9px_rgba(229,169,59,0.95)]
                 "
               >
                 <span>خصم</span>
@@ -341,7 +341,7 @@ export const ProductCard = memo(
                 "
               >
                 <Star
-                  className="h-3.5 w-3.5 fill-[#D65A31] text-accent-solid"
+                  className="h-3.5 w-3.5 fill-[#E5A93B] text-accent-solid"
                   aria-hidden="true"
                 />
 

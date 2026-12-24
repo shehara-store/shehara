@@ -89,13 +89,13 @@ const BRAND = {
     "#0A3D50",
 
   gold:
-    "#D65A31",
+    "#E5A93B",
 
   goldDeep:
-    "#B74624",
+    "#B9831A",
 
   cream:
-    "#FAF9F6",
+    "#F8F9FA",
 
   dark:
     "#071B24",
@@ -220,7 +220,7 @@ function HeritageWatermark() {
             inset-0
             rounded-[4rem]
             border-[2px]
-            border-[#D65A31]
+            border-[#E5A93B]
           "
         />
 
@@ -231,7 +231,7 @@ function HeritageWatermark() {
             rotate-45
             rounded-[2.5rem]
             border
-            border-[#D65A31]
+            border-[#E5A93B]
           "
         />
 
@@ -241,7 +241,7 @@ function HeritageWatermark() {
             inset-20
             rounded-2xl
             border
-            border-[#D65A31]
+            border-[#E5A93B]
           "
         />
 
@@ -256,7 +256,7 @@ function HeritageWatermark() {
             -translate-y-1/2
             rotate-45
             border-2
-            border-[#D65A31]
+            border-[#E5A93B]
           "
         />
       </div>
@@ -284,7 +284,7 @@ function HeritageWatermark() {
             rounded-[5rem]
             border-[2px]
             border-[#0E4D64]
-            dark:border-[#D65A31]
+            dark:border-[#E5A93B]
           "
         />
 
@@ -295,7 +295,7 @@ function HeritageWatermark() {
             rounded-[4rem]
             border
             border-[#0E4D64]
-            dark:border-[#D65A31]
+            dark:border-[#E5A93B]
           "
         />
 
@@ -306,7 +306,7 @@ function HeritageWatermark() {
             rounded-[3rem]
             border
             border-[#0E4D64]
-            dark:border-[#D65A31]
+            dark:border-[#E5A93B]
           "
         />
       </div>
@@ -333,7 +333,7 @@ function HeritageWatermark() {
             h-px
             bg-gradient-to-r
             from-transparent
-            via-[#D65A31]
+            via-[#E5A93B]
             to-transparent
           "
         />
@@ -348,7 +348,7 @@ function HeritageWatermark() {
             from-transparent
             via-[#0E4D64]
             to-transparent
-            dark:via-[#D65A31]
+            dark:via-[#E5A93B]
           "
         />
 
@@ -360,7 +360,7 @@ function HeritageWatermark() {
             h-px
             bg-gradient-to-r
             from-transparent
-            via-[#D65A31]
+            via-[#E5A93B]
             to-transparent
           "
         />
@@ -379,7 +379,7 @@ function HeritageWatermark() {
           w-10
           rotate-45
           border
-          border-[#D65A31]/[0.08]
+          border-[#E5A93B]/[0.08]
         "
       />
 
@@ -392,7 +392,7 @@ function HeritageWatermark() {
           w-8
           rotate-45
           border
-          border-[#D65A31]/[0.06]
+          border-[#E5A93B]/[0.06]
         "
       />
 
@@ -405,7 +405,7 @@ function HeritageWatermark() {
           w-6
           rotate-45
           border
-          border-[#D65A31]/[0.06]
+          border-[#E5A93B]/[0.06]
         "
       />
     </div>
@@ -440,7 +440,7 @@ function NotFoundComponent() {
           overflow-hidden
           rounded-3xl
           border
-          border-[#D65A31]/20
+          border-[#E5A93B]/20
           bg-card
           p-8
           text-center
@@ -457,7 +457,7 @@ function NotFoundComponent() {
             w-28
             rotate-45
             border
-            border-[#D65A31]/10
+            border-[#E5A93B]/10
           "
         />
 
@@ -473,7 +473,7 @@ function NotFoundComponent() {
             bg-[#0E4D64]
             text-3xl
             font-extrabold
-            text-[#D65A31]
+            text-[#E5A93B]
             shadow-lg
           "
         >
@@ -522,8 +522,8 @@ function NotFoundComponent() {
               active:scale-[0.98]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#D65A31]
-              dark:bg-[#D65A31]
+              focus-visible:ring-[#E5A93B]
+              dark:bg-[#E5A93B]
               dark:text-[#0A3D50]
             "
           >
@@ -579,7 +579,7 @@ function ErrorComponent({
           max-w-md
           rounded-3xl
           border
-          border-[#D65A31]/20
+          border-[#E5A93B]/20
           bg-card
           p-7
           text-center
@@ -596,8 +596,8 @@ function ErrorComponent({
             rounded-2xl
             bg-[#0E4D64]/10
             text-[#0E4D64]
-            dark:bg-[#D65A31]/10
-            dark:text-[#D65A31]
+            dark:bg-[#E5A93B]/10
+            dark:text-[#E5A93B]
           "
         >
           !
@@ -659,8 +659,8 @@ function ErrorComponent({
               active:scale-[0.98]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#D65A31]
-              dark:bg-[#D65A31]
+              focus-visible:ring-[#E5A93B]
+              dark:bg-[#E5A93B]
               dark:text-[#0A3D50]
             "
           >
@@ -676,7 +676,7 @@ function ErrorComponent({
               justify-center
               rounded-xl
               border
-              border-[#D65A31]/20
+              border-[#E5A93B]/20
               bg-background
               px-5
               text-sm
@@ -687,7 +687,7 @@ function ErrorComponent({
               active:scale-[0.98]
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-[#D65A31]
+              focus-visible:ring-[#E5A93B]
             "
           >
             الرئيسية
@@ -724,14 +724,14 @@ export const Route =
 
         {
           title:
-            "شهارة | متجر يمني إلكتروني",
+            "متجر شهارة ستور | تسوق بلا حدود .. بضمان مباشر",
         },
 
         {
           name:
             "description",
           content:
-            "شهارة — تسوق بلا حدود. متجر إلكتروني يمني.",
+            "شهارة ستور متجر إلكتروني يمني: منتجات نختارها ونبيعها مباشرة بضمان شهارة ستور، مع عروض وتوصيل داخل اليمن.",
         },
 
         /*
@@ -783,14 +783,14 @@ export const Route =
           property:
             "og:title",
           content:
-            "شهارة | متجر يمني إلكتروني",
+            "متجر شهارة ستور | تسوق بلا حدود .. بضمان مباشر",
         },
 
         {
           property:
             "og:description",
           content:
-            "شهارة — تسوق بلا حدود.",
+            "شهارة ستور متجر إلكتروني يمني: منتجات نختارها ونبيعها مباشرة بضمان شهارة ستور، مع عروض وتوصيل داخل اليمن.",
         },
 
         {
@@ -836,7 +836,7 @@ export const Route =
           rel:
             "stylesheet",
           href:
-            "https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap",
+            "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap",
         },
 
         {
@@ -894,7 +894,7 @@ function RootShell({
       dir="rtl"
       className="
         shehara-app
-        bg-[#FAF9F6]
+        bg-[#F8F9FA]
         dark:bg-[#071B24]
       "
     >
@@ -913,15 +913,15 @@ function RootShell({
         className="
           min-h-screen
           overflow-x-hidden
-          bg-[#FAF9F6]
+          bg-[#F8F9FA]
           text-[#0A3D50]
           antialiased
-          selection:bg-[#D65A31]/30
+          selection:bg-[#E5A93B]/30
           selection:text-[#0A3D50]
           dark:bg-[#071B24]
-          dark:text-[#FAF9F6]
-          dark:selection:bg-[#D65A31]/30
-          dark:selection:text-[#FAF9F6]
+          dark:text-[#F8F9FA]
+          dark:selection:bg-[#E5A93B]/30
+          dark:selection:text-[#F8F9FA]
         "
         onContextMenu={(event) => {
           const target =
@@ -957,7 +957,7 @@ function RootShell({
             relative
             min-h-screen
             overflow-x-hidden
-            bg-[#FAF9F6]
+            bg-[#F8F9FA]
             dark:bg-[#071B24]
           "
         >

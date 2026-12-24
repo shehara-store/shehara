@@ -117,14 +117,14 @@ const LIGHT_DEFAULTS: Record<ThemeColorKey, string> = {
   "--brand-burgundy-deep": "#0A3D50",
   "--brand-burgundy-soft": "#17647E",
   "--brand-burgundy-light": "#25809B",
-  "--brand-gold": "#D65A31",
-  "--brand-gold-deep": "#B74624",
-  "--brand-gold-soft": "#E98261",
-  "--brand-gold-pale": "#F8DED5",
-  "--brand-cream": "#FAF9F6",
-  "--brand-paper": "#F4F7F8",
+  "--brand-gold": "#E5A93B",
+  "--brand-gold-deep": "#9A650F",
+  "--brand-gold-soft": "#EFBE6E",
+  "--brand-gold-pale": "#FBEBCB",
+  "--brand-cream": "#F8F9FA",
+  "--brand-paper": "#F1F4F6",
   "--brand-paper-deep": "#E4ECEF",
-  "--background": "#FAF9F6",
+  "--background": "#F8F9FA",
   "--foreground": "#081D27",
   "--card": "#FFFFFF",
   "--card-foreground": "#081D27",
@@ -136,20 +136,20 @@ const LIGHT_DEFAULTS: Record<ThemeColorKey, string> = {
   "--secondary-foreground": "#0E4D64",
   "--muted": "#EEF3F5",
   "--muted-foreground": "#5C7079",
-  "--accent": "#F8DED5",
+  "--accent": "#FBEBCB",
   "--accent-foreground": "#0E4D64",
-  "--accent-solid": "#D65A31",
-  "--accent-solid-foreground": "#FFFFFF",
+  "--accent-solid": "#E5A93B",
+  "--accent-solid-foreground": "#12262E",
   "--brand-soft": "#E8F1F4",
   "--destructive": "#B42318",
   "--destructive-foreground": "#FFFFFF",
   "--border": "#D7E3E7",
   "--input": "#D7E3E7",
-  "--ring": "#D65A31",
+  "--ring": "#E5A93B",
   "--chart-1": "#0E4D64",
-  "--chart-2": "#D65A31",
+  "--chart-2": "#E5A93B",
   "--chart-3": "#17647E",
-  "--chart-4": "#E98261",
+  "--chart-4": "#EFBE6E",
   "--chart-5": "#0A3D50",
   "--sidebar": "#FFFFFF",
   "--sidebar-foreground": "#081D27",
@@ -158,44 +158,46 @@ const LIGHT_DEFAULTS: Record<ThemeColorKey, string> = {
   "--sidebar-accent": "#EEF3F5",
   "--sidebar-accent-foreground": "#0E4D64",
   "--sidebar-border": "#D7E3E7",
-  "--sidebar-ring": "#D65A31",
+  "--sidebar-ring": "#E5A93B",
 };
 
 const DARK_DEFAULTS: Record<ThemeColorKey, string> = {
   ...LIGHT_DEFAULTS,
-  "--background": "#071B24",
-  "--foreground": "#F5FAFC",
-  "--card": "#0B2936",
-  "--card-foreground": "#F5FAFC",
-  "--popover": "#0B2936",
-  "--popover-foreground": "#F5FAFC",
-  "--primary": "#17647E",
+  "--brand-gold-deep": "#E5A93B",
+  "--brand-gold-pale": "#3A2F14",
+  "--background": "#0E4D64",
+  "--foreground": "#FFFFFF",
+  "--card": "#0B3F53",
+  "--card-foreground": "#FFFFFF",
+  "--popover": "#0B3F53",
+  "--popover-foreground": "#FFFFFF",
+  "--primary": "#1B6F8C",
   "--primary-foreground": "#FFFFFF",
-  "--secondary": "#103847",
-  "--secondary-foreground": "#F5FAFC",
-  "--muted": "#103847",
-  "--muted-foreground": "#B8C9CF",
-  "--accent": "#3A2119",
-  "--accent-foreground": "#F5FAFC",
+  "--secondary": "#0B4257",
+  "--secondary-foreground": "#FFFFFF",
+  "--muted": "#0B4257",
+  "--muted-foreground": "#B8D0D9",
+  "--accent": "#3A2F14",
+  "--accent-foreground": "#EFBE6E",
   "--destructive": "#EF6B63",
   "--destructive-foreground": "#FFFFFF",
-  "--border": "#2B4651",
-  "--input": "#34505A",
-  "--ring": "#D65A31",
-  "--chart-1": "#17647E",
-  "--chart-2": "#D65A31",
-  "--chart-3": "#25809B",
-  "--chart-4": "#E98261",
-  "--chart-5": "#F5FAFC",
-  "--sidebar": "#0B2936",
-  "--sidebar-foreground": "#F5FAFC",
-  "--sidebar-primary": "#17647E",
+  "--border": "#1D6079",
+  "--input": "#23677F",
+  "--ring": "#E5A93B",
+  "--chart-1": "#1B6F8C",
+  "--chart-2": "#E5A93B",
+  "--chart-3": "#63A9C0",
+  "--chart-4": "#EFBE6E",
+  "--chart-5": "#B8D0D9",
+  "--sidebar": "#0B3F53",
+  "--sidebar-foreground": "#FFFFFF",
+  "--sidebar-primary": "#1B6F8C",
   "--sidebar-primary-foreground": "#FFFFFF",
-  "--sidebar-accent": "#154252",
-  "--sidebar-accent-foreground": "#F5FAFC",
-  "--sidebar-border": "#2B4651",
-  "--sidebar-ring": "#D65A31",
-  "--brand-soft": "#103847",
+  "--sidebar-accent": "#0B4257",
+  "--sidebar-accent-foreground": "#FFFFFF",
+  "--sidebar-border": "#1D6079",
+  "--sidebar-ring": "#E5A93B",
+  "--brand-soft": "#0B4257",
 };
 
 export const DEFAULT_THEME_COLORS: ThemeColors = {
@@ -212,10 +214,10 @@ const DEFAULTS: BrandingSettings = {
   header_logo_url: "/logo.png",
   sidebar_logo_url: "/logo.png",
   auth_logo_url: "/logo.png",
-  app_background_url: "",
-  seo_name: "شهارة للتسوق",
+  app_background_url: "/app-background.png",
+  seo_name: "متجر شهارة ستور | تسوق بلا حدود .. بضمان مباشر",
   seo_description:
-    "شهارة | SHEHARA — متجر إلكتروني يمني للتسوق بسهولة وأمان.",
+    "شهارة ستور متجر إلكتروني يمني: منتجات نختارها ونبيعها مباشرة بضمان شهارة ستور، مع توصيل داخل اليمن.",
   seo_icon_url: "/icon-192.png",
   theme_colors: DEFAULT_THEME_COLORS,
   custom_font_url: "/custom-font.ttf",
@@ -834,21 +836,21 @@ function applyThemeColors(branding: BrandingSettings) {
     .shehara-app [class*="bg-[#6A263A]"], [class*="bg-[#6A263A]"] { background-color: var(--brand-burgundy-soft) !important; }
     .shehara-app [class*="text-[#4A1525]"], [class*="text-[#4A1525]"], .shehara-app [class*="text-[#071E28]"], [class*="text-[#071E28]"] { color: var(--brand-burgundy) !important; }
     .shehara-app [class*="text-[#35101C]"], [class*="text-[#35101C]"], .shehara-app [class*="text-[#0A3D50]"], [class*="text-[#0A3D50]"] { color: var(--brand-burgundy-deep) !important; }
-    .shehara-app [class*="text-[#E0B85C]"], [class*="text-[#E0B85C]"], .shehara-app [class*="text-[#D65A31]"], [class*="text-[#D65A31]"] { color: var(--brand-gold) !important; }
-    .shehara-app [class*="border-[#E0B85C]"], [class*="border-[#E0B85C]"], .shehara-app [class*="border-[#D65A31]"], [class*="border-[#D65A31]"] { border-color: color-mix(in srgb, var(--brand-gold) 30%, transparent) !important; }
+    .shehara-app [class*="text-[#E0B85C]"], [class*="text-[#E0B85C]"] { color: var(--brand-gold) !important; }
+    .shehara-app [class*="border-[#E0B85C]"], [class*="border-[#E0B85C]"] { border-color: color-mix(in srgb, var(--brand-gold) 30%, transparent) !important; }
     .shehara-app [class*="border-[#4A1525]"], [class*="border-[#4A1525]"], .shehara-app [class*="border-[#0E4D64]"], [class*="border-[#0E4D64]"] { border-color: color-mix(in srgb, var(--brand-burgundy) 22%, transparent) !important; }
   `;
 
   setImportantProperty(
     root,
     "--font-sans",
-    `"${branding.custom_font_name || FONT_FAMILY_FALLBACK}", "Tajawal", "Tahoma", sans-serif`,
+    `"${branding.custom_font_name || FONT_FAMILY_FALLBACK}", "Cairo", "Tahoma", sans-serif`,
   );
 
   setImportantProperty(
     root,
     "--font-display",
-    `"${branding.custom_font_name || FONT_FAMILY_FALLBACK}", "Tajawal", "Tahoma", sans-serif`,
+    `"${branding.custom_font_name || FONT_FAMILY_FALLBACK}", "Cairo", "Tahoma", sans-serif`,
   );
 }
 
@@ -888,7 +890,7 @@ function applyCustomFont(branding: BrandingSettings) {
     input,
     textarea,
     select {
-      font-family: "${family.replace(/"/g, "")}", "Tajawal", "Tahoma", sans-serif !important;
+      font-family: "${family.replace(/"/g, "")}", "Cairo", "Tahoma", sans-serif !important;
     }
   `;
 }

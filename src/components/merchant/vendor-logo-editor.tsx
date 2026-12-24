@@ -289,7 +289,7 @@ export function VendorLogoEditor() {
       dir="rtl"
       className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-sm"
     >
-      <div className="border-b border-border bg-gradient-to-l from-[#0E4D64]/[0.07] via-transparent to-[#D65A31]/[0.06] p-5 sm:p-6">
+      <div className="border-b border-border bg-gradient-to-l from-[#0E4D64]/[0.07] via-transparent to-[#E5A93B]/[0.06] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -315,7 +315,7 @@ export function VendorLogoEditor() {
             </p>
           </div>
 
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0E4D64]/10 text-[#0E4D64] dark:text-[#D65A31]">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0E4D64]/10 text-[#0E4D64] dark:text-[#E5A93B]">
             <Store className="h-6 w-6" />
           </div>
         </div>

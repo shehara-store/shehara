@@ -103,12 +103,12 @@ export function StoriesCategories() {
           {stories.map((story, i) => (
             <button key={story.id} type="button" onClick={() => { setSelected(i); setProgress(0); setPaused(false); }}
               className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5 outline-none">
-              <span className="relative block h-[72px] w-[72px] rounded-full bg-gradient-to-tr from-[#0E4D64] via-[#D65A31] to-[#E7C66A] p-[2.5px] shadow-lg transition duration-300 group-hover:scale-105 group-active:scale-90">
+              <span className="relative block h-[72px] w-[72px] rounded-full bg-gradient-to-tr from-[#0E4D64] via-[#E5A93B] to-[#E7C66A] p-[2.5px] shadow-lg transition duration-300 group-hover:scale-105 group-active:scale-90">
                 <span className="block h-full w-full rounded-full bg-background p-[2.5px]">
                   <img src={story.image_url} alt={story.title || "قصة من شهارة"} loading={i < 4 ? "eager" : "lazy"}
                     className="h-full w-full rounded-full object-cover" />
                 </span>
-                <span className="absolute bottom-0 start-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-[#D65A31]" />
+                <span className="absolute bottom-0 start-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-[#E5A93B]" />
               </span>
               <span className="w-full truncate text-center text-[10px] font-black text-[#0E4D64] dark:text-white">{story.title || "شهارة"}</span>
             </button>

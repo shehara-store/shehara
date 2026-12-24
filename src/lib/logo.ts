@@ -7,21 +7,21 @@
 
 export const LOGO_URL = "/logo.png";
 
-export const BRAND_NAME = "شهارة";
+export const BRAND_NAME = "شهارة ستور";
 
-export const BRAND_FULL_NAME = "شهارة | SHEHARA";
+export const BRAND_FULL_NAME = "شهارة ستور | SHEHARA STORE";
 
-export const BRAND_LATIN_NAME = "SHEHARA";
+export const BRAND_LATIN_NAME = "SHEHARA STORE";
 
-export const STORE_TAGLINE = "تسوق بلا حدود";
+export const STORE_TAGLINE = "تسوق بلا حدود .. بضمان مباشر";
 
 export const STORE_SHORT_TAGLINE = "تسوق بلا حدود";
 
 export const BRAND_DESCRIPTION =
-  "شهارة | SHEHARA — متجر إلكتروني يمني للتسوق بسهولة وأمان، بتجربة حديثة تناسب المستخدم اليمني.";
+  "شهارة ستور متجر إلكتروني يمني: منتجات نختارها ونبيعها مباشرة بضمان شهارة ستور، مع عروض وتوصيل داخل اليمن.";
 
 export const LOGO_ALT =
-  "شعار شهارة SHEHARA - تسوق بلا حدود";
+  "شعار شهارة ستور SHEHARA STORE - تسوق بلا حدود .. بضمان مباشر";
 
 /**
  * =========================================================
@@ -36,13 +36,13 @@ export const BRAND_COLORS = {
   blueSoft: "#17647E",
   blueLight: "#E4F0F4",
 
-  orange: "#D65A31",
-  orangeDeep: "#B74624",
-  orangeSoft: "#E98261",
-  orangeLight: "#F8DED5",
+  orange: "#E5A93B",
+  orangeDeep: "#B9831A",
+  orangeSoft: "#EFBE6E",
+  orangeLight: "#FBEBCB",
 
   white: "#FFFFFF",
-  cream: "#FAF9F6",
+  cream: "#F8F9FA",
   paper: "#F4F7F8",
   paperDeep: "#E4ECEF",
 
@@ -54,19 +54,19 @@ export const BRAND_COLORS = {
  * لا تحذفها.
  */
 export const BRAND_DARK_COLORS = {
-  background: "#071B24",
-  surface: "#0B2936",
+  background: "#0E4D64",
+  surface: "#0B3F53",
   surfaceElevated: "#103847",
   surfaceSoft: "#164657",
 
   text: "#F5FAFC",
   textMuted: "#B8C9CF",
 
-  border: "#D65A31",
+  border: "#E5A93B",
   borderSoft: "#285667",
 
-  primary: "#D65A31",
-  primaryDeep: "#B74624",
+  primary: "#E5A93B",
+  primaryDeep: "#B9831A",
 
   blue: "#17647E",
   blueDeep: "#0E4D64",
@@ -133,16 +133,16 @@ export const BRAND_SURFACE_CONFIG = {
 
   premium: {
     radius: "rounded-2xl",
-    border: "border-[#D65A31]/25",
+    border: "border-[#E5A93B]/25",
     background: "bg-[#0E4D64]",
     text: "text-white",
-    accent: "text-[#D65A31]",
+    accent: "text-[#E5A93B]",
   },
 
   frame: {
     color: BRAND_COLORS.orange,
     opacity: BRAND_OPACITY.orangeBorder,
-    className: "border border-[#D65A31]/20",
+    className: "border border-[#E5A93B]/20",
   },
 
   shadow:
@@ -209,10 +209,10 @@ export const BRAND_MOTION = {
 
 export const BRAND_ACCESSIBILITY = {
   focusRing:
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D65A31]/50",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93B]/50",
 
   focusRingStrong:
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D65A31]",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93B]",
 
   minimumTouchTarget:
     "min-h-10 min-w-10",

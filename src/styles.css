@@ -68,8 +68,8 @@
   --color-accent-solid-foreground: var(--accent-solid-foreground);
   --color-brand-soft: var(--brand-soft);
 
-  --font-display: "CustomFont", "Tajawal", "Tahoma", sans-serif;
-  --font-sans: "CustomFont", "Tajawal", "Tahoma", sans-serif;
+  --font-display: "CustomFont", "Cairo", "Tahoma", sans-serif;
+  --font-sans: "CustomFont", "Cairo", "Tahoma", sans-serif;
 
   --shadow-brand:
     0 8px 24px -12px color-mix(
@@ -102,12 +102,12 @@
   --brand-burgundy-soft: #17647e;
   --brand-burgundy-light: #25809b;
 
-  --brand-gold: #d65a31;
-  --brand-gold-deep: #b74624;
-  --brand-gold-soft: #e98261;
-  --brand-gold-pale: #f8ded5;
+  --brand-gold: #e5a93b;
+  --brand-gold-deep: #9a650f;
+  --brand-gold-soft: #efbe6e;
+  --brand-gold-pale: #fbebcb;
 
-  --brand-cream: #faf9f6;
+  --brand-cream: #f8f9fa;
   --brand-paper: #f4f7f8;
   --brand-paper-deep: #e4ecef;
 
@@ -149,7 +149,7 @@
     0 18px 55px -30px rgb(14 77 100 / 55%);
 
   --brand-gold-shadow:
-    0 12px 35px -20px rgb(214 90 49 / 40%);
+    0 12px 35px -20px rgb(229 169 59 / 40%);
 
   --radius: 1rem;
 

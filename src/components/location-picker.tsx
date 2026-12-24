@@ -55,7 +55,7 @@ export function LocationPicker({
 
       const icon = L.divIcon({
         className: "",
-        html: `<div style="width:24px;height:24px;border-radius:9999px;background:#D65A31;border:4px solid #fff;box-shadow:0 3px 14px rgba(0,0,0,.38)"></div>`,
+        html: `<div style="width:24px;height:24px;border-radius:9999px;background:#E5A93B;border:4px solid #fff;box-shadow:0 3px 14px rgba(0,0,0,.38)"></div>`,
         iconSize: [24, 24], iconAnchor: [12, 12],
       });
 
@@ -155,7 +155,7 @@ export function LocationPicker({
             </button>
             {value ? (
               <button type="button" onClick={confirm}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#D65A31] px-4 py-2.5 text-xs font-black text-white">
+                className="inline-flex items-center gap-2 rounded-xl bg-[#E5A93B] px-4 py-2.5 text-xs font-black text-accent-solid-foreground">
                 <Check className="h-4 w-4" /> اعتماد هذا الموقع
               </button>
             ) : null}
@@ -164,7 +164,7 @@ export function LocationPicker({
           {value ? (
             <div className="rounded-2xl border border-[#0E4D64]/10 bg-white p-3 dark:bg-[#0A2A38]">
               <div className="flex items-start gap-2.5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#D65A31]/10 text-[#D65A31]">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E5A93B]/10 text-[#E5A93B]">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">

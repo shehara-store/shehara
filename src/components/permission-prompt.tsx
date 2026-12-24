@@ -142,7 +142,7 @@ export function PermissionPrompt({ enabled = true }: PermissionPromptProps) {
         <div className="relative overflow-hidden bg-[#0E4D64] px-6 pb-7 pt-7 text-white">
           <div
             aria-hidden="true"
-            className="absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#D65A31]/25 blur-2xl"
+            className="absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#E5A93B]/25 blur-2xl"
           />
           <div
             aria-hidden="true"

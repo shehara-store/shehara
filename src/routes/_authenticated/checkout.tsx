@@ -558,7 +558,7 @@ function CheckoutPage() {
                             name="delivery-address"
                             checked={addressId === address.id}
                             onChange={() => setAddressId(address.id)}
-                            className="mt-1 accent-[#D65A31]"
+                            className="mt-1 accent-[#E5A93B]"
                           />
                           <span className="min-w-0">
                             <span className="block text-sm font-bold">{address.label || "عنوان محفوظ"}</span>
@@ -577,7 +577,7 @@ function CheckoutPage() {
                           name="delivery-address"
                           checked={addressId === "new"}
                           onChange={() => setAddressId("new")}
-                          className="accent-[#D65A31]"
+                          className="accent-[#E5A93B]"
                         />
                         <span className="text-sm font-bold">إضافة عنوان جديد</span>
                       </label>
@@ -641,11 +641,11 @@ function CheckoutPage() {
                   </div>
 
                   <label className="flex items-start gap-2 text-sm leading-6 text-muted-foreground">
-                    <input type="checkbox" checked={saveAddress} onChange={(event) => setSaveAddress(event.target.checked)} className="mt-1 accent-[#D65A31]" />
+                    <input type="checkbox" checked={saveAddress} onChange={(event) => setSaveAddress(event.target.checked)} className="mt-1 accent-[#E5A93B]" />
                     حفظ العنوان أو تحديثه لاستخدامه في المرات القادمة
                   </label>
 
-                  <Button variant="ghost" type="button" onClick={() => goStage(2)} disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-primary-foreground transition hover:brightness-105 disabled:opacity-60">
+                  <Button variant="ghost" type="button" onClick={() => goStage(2)} disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-accent-solid-foreground transition hover:brightness-105 disabled:opacity-60">
                     المتابعة إلى الدفع <ChevronLeft className="h-4 w-4" />
                   </Button>
                 </div>
@@ -678,7 +678,7 @@ function CheckoutPage() {
                         return (
                           <label key={method.id} className={`block cursor-pointer rounded-2xl border p-4 transition ${methodCode === method.code ? "border-accent-solid/50 bg-accent-solid/[0.05] ring-1 ring-accent-solid/20" : "border-border hover:border-border"}`}>
                             <span className="flex items-start gap-3">
-                              <input type="radio" name="payment-method" checked={methodCode === method.code} onChange={() => setMethodCode(method.code)} className="mt-1 accent-[#D65A31]" />
+                              <input type="radio" name="payment-method" checked={methodCode === method.code} onChange={() => setMethodCode(method.code)} className="mt-1 accent-[#E5A93B]" />
                               <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-2 text-sm font-black text-foreground">
                                   {wallet ? <Wallet className="h-4 w-4 text-accent-solid" /> : <CreditCard className="h-4 w-4 text-foreground" />}
@@ -798,14 +798,14 @@ function CheckoutPage() {
 
                   {mustAgree ? (
                     <label className="flex items-start gap-3 rounded-2xl border border-border p-4 text-sm leading-6 text-muted-foreground">
-                      <input type="checkbox" checked={agree} onChange={(event) => setAgree(event.target.checked)} className="mt-1 accent-[#D65A31]" />
+                      <input type="checkbox" checked={agree} onChange={(event) => setAgree(event.target.checked)} className="mt-1 accent-[#E5A93B]" />
                       <span>أوافق على شروط الاستخدام وسياسة الاستبدال والإرجاع الخاصة بمتجر شهارة.</span>
                     </label>
                   ) : null}
 
                   <div className="flex gap-2">
                     <Button variant="ghost" type="button" onClick={() => setStage(1)} disabled={busy} className="min-h-12 flex-1 rounded-xl border border-border px-3 py-2 text-sm font-bold disabled:opacity-60">السابق</Button>
-                    <Button variant="ghost" type="submit" disabled={busy || !selected || loadingMethods || methods.length === 0} className="flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-primary-foreground transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60">
+                    <Button variant="ghost" type="submit" disabled={busy || !selected || loadingMethods || methods.length === 0} className="flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-accent-solid-foreground transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60">
                       <LockKeyhole className="h-4 w-4" />
                       {busy ? "جارٍ تأكيد الطلب..." : "تأكيد الطلب الآن"}
                     </Button>
@@ -864,7 +864,7 @@ function CheckoutPage() {
             {locationPopup.accuracy ? <p>دقة GPS ±{Math.round(locationPopup.accuracy)} متر</p> : null}
             <p>{locationPopup.address || "تم تحديد الإحداثيات بنجاح."}</p>
           </div>
-          <Button variant="ghost" type="button" onClick={() => setLocationPopup(null)} className="mt-5 min-h-11 w-full rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-primary-foreground">متابعة</Button>
+          <Button variant="ghost" type="button" onClick={() => setLocationPopup(null)} className="mt-5 min-h-11 w-full rounded-xl bg-accent-solid px-4 py-3 text-sm font-black text-accent-solid-foreground">متابعة</Button>
         </Modal>
       ) : null}
 
