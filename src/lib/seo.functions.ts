@@ -87,26 +87,3 @@ export const getCategorySeo = createServerFn({ method: "GET" })
       return null;
     }
   });
-
-export const getVendorSeo = createServerFn({ method: "GET" })
-  .inputValidator((d) => idSchema.parse(d))
-  .handler(async ({ data }): Promise<SeoData | null> => {
-    try {
-      const sb = await publicClient();
-      const { data: v } = await sb
-        .from("vendors")
-        .select("name,city,description,logo_url,cover_image_url")
-        .eq("id", data.id)
-        .maybeSingle();
-      if (!v) return null;
-      const origin = originOf();
-      return {
-        origin,
-        title: v.name,
-        description: (v.description || `تصفح منتجات متجر ${v.name} في ${v.city} عبر شهارة.`).slice(0, 158),
-        image: absolute(origin, v.cover_image_url || v.logo_url),
-      };
-    } catch {
-      return null;
-    }
-  });

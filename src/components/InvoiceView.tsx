@@ -531,7 +531,7 @@ export function InvoiceView({
         dir="rtl"
         className="mx-auto w-full max-w-4xl rounded-3xl border border-border bg-card p-8 text-center"
       >
-        <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-[#E2723A]" />
+        <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-[#E5A93B]" />
 
         <p className="text-sm text-muted-foreground">
           جارٍ تجهيز الفاتورة...
@@ -597,7 +597,7 @@ export function InvoiceView({
       {/* Actions */}
       <div className="invoice-actions flex items-center justify-between gap-4 border-b border-[#0D3B4D]/10 bg-[#F6F2EE] px-5 py-4 md:px-8 print:hidden">
         <div className="flex items-center gap-2 text-xs font-medium text-[#0D3B4D]/70">
-          <FileText className="h-4 w-4 text-[#E2723A]" />
+          <FileText className="h-4 w-4 text-[#E5A93B]" />
 
           <span>
             {settings.invoice_subtitle}
@@ -615,14 +615,14 @@ export function InvoiceView({
           onClick={handlePrint}
           className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B4D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#0A2A38]"
         >
-          <Printer className="h-4 w-4 text-[#E2723A]" />
+          <Printer className="h-4 w-4 text-[#E5A93B]" />
 
           طباعة / حفظ PDF
         </button>
       </div>
 
       {/* Top luxury strip */}
-      <div className="h-1.5 bg-gradient-to-l from-[#E2723A] via-[#0D3B4D] to-[#0A2A38]" />
+      <div className="h-1.5 bg-gradient-to-l from-[#E5A93B] via-[#0D3B4D] to-[#0A2A38]" />
 
       <div className="p-5 md:p-8">
         {/* Header */}
@@ -651,7 +651,7 @@ export function InvoiceView({
               </h1>
 
               {settings.store_tagline && (
-                <p className="mt-1 text-xs font-bold tracking-wide text-[#E2723A]">
+                <p className="mt-1 text-xs font-bold tracking-wide text-[#E5A93B]">
                   {settings.store_tagline}
                 </p>
               )}
@@ -666,7 +666,7 @@ export function InvoiceView({
 
           <div className="md:text-left">
             <div className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B4D] px-4 py-2 text-xs font-bold text-white">
-              <ReceiptText className="h-4 w-4 text-[#E2723A]" />
+              <ReceiptText className="h-4 w-4 text-[#E5A93B]" />
 
               {settings.invoice_title}
             </div>
@@ -739,7 +739,7 @@ export function InvoiceView({
             <section className="overflow-hidden rounded-2xl border border-[#0D3B4D]/10 bg-[#F6F2EE]/55">
               <div className="flex items-center justify-between bg-[#0D3B4D] px-4 py-3 text-white">
                 <div className="flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-[#E2723A]" />
+                  <Building2 className="h-4 w-4 text-[#E5A93B]" />
 
                   <span className="text-xs font-bold">
                     بيانات المتجر
@@ -834,7 +834,7 @@ export function InvoiceView({
             <section className="overflow-hidden rounded-2xl border border-[#0D3B4D]/10 bg-[#F6F2EE]/55">
               <div className="flex items-center justify-between bg-[#0D3B4D] px-4 py-3 text-white">
                 <div className="flex items-center gap-2">
-                  <UserRound className="h-4 w-4 text-[#E2723A]" />
+                  <UserRound className="h-4 w-4 text-[#E5A93B]" />
 
                   <span className="text-xs font-bold">
                     بيانات العميل
@@ -844,7 +844,7 @@ export function InvoiceView({
                 {settings.show_payment_status &&
                   data.customerDetails.paymentStatus && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-[10px] font-bold">
-                      <CheckCircle2 className="h-3 w-3 text-[#E2723A]" />
+                      <CheckCircle2 className="h-3 w-3 text-[#E5A93B]" />
 
                       {data.customerDetails.paymentStatus}
                     </span>
@@ -930,7 +930,7 @@ export function InvoiceView({
         {/* Items */}
         <section className="mt-6 overflow-hidden rounded-2xl border border-[#0D3B4D]/10">
           <div className="flex items-center gap-2 bg-[#0D3B4D] px-4 py-3 text-white">
-            <ShoppingBag className="h-4 w-4 text-[#E2723A]" />
+            <ShoppingBag className="h-4 w-4 text-[#E5A93B]" />
 
             <span className="text-xs font-bold">
               تفاصيل الطلب
@@ -1175,7 +1175,7 @@ export function InvoiceView({
                     الإجمالي المستحق
                   </p>
 
-                  <p className="mt-1 text-2xl font-black text-[#E2723A]">
+                  <p className="mt-1 text-2xl font-black text-[#E5A93B]">
                     {money(
                       grandTotal,
                       data.customerDetails
@@ -1235,7 +1235,7 @@ export function InvoiceView({
               )}
             </div>
 
-            <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-gradient-to-l from-[#E2723A] to-[#0D3B4D]" />
+            <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-gradient-to-l from-[#E5A93B] to-[#0D3B4D]" />
           </footer>
         )}
       </div>

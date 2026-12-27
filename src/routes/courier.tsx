@@ -377,7 +377,7 @@ function CourierDashboard() {
         role === "vendor"
       ) {
         void navigate({
-          to: "/merchant/dashboard",
+          to: "/account",
           replace: true,
         });
       } else {

@@ -80,7 +80,7 @@ export const DEFAULT_INVOICE_SETTINGS: InvoiceSettings = {
 
   primary_color: "#0D3B4D",
   secondary_color: "#0A2A38",
-  accent_color: "#E2723A",
+  accent_color: "#E5A93B",
 
   show_invoice_number: true,
   show_order_number: true,

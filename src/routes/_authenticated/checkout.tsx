@@ -878,10 +878,10 @@ function CheckoutPage() {
           <p dir="ltr" className="mt-3 break-all font-mono text-lg font-black text-foreground">{success.orderNumber}</p>
           <p className="mt-3 rounded-2xl bg-muted p-3 text-xs leading-6 text-muted-foreground">
             {success.awaitingPayment
-              ? "تم إرسال الطلب إلى التاجر. الدفع بانتظار مراجعة الإيصال من الإدارة؛ لم يُعتمد بعد."
+              ? "تم استلام طلبك في شهارة ستور. الدفع بانتظار مراجعة الإيصال من الإدارة؛ لم يُعتمد بعد."
               : isWallet
-                ? "اكتمل الشراء وخُصم المبلغ من محفظتك وأُرسل الطلب إلى التاجر."
-                : "أُرسل الطلب إلى التاجر. ستدفع المبلغ عند الاستلام ويمكنك متابعة التجهيز والتوصيل من طلباتي."}
+                ? "اكتمل الشراء وخُصم المبلغ من محفظتك وبدأنا تجهيز طلبك."
+                : "تم استلام طلبك في شهارة ستور. ستدفع المبلغ عند الاستلام ويمكنك متابعة التجهيز والتوصيل من طلباتي."}
           </p>
           {success.cartClearFailed ? (
             <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-800">

@@ -54,8 +54,7 @@ import { Route as PageSlugRouteImport } from './routes/page.$slug'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as VendorIdRouteImport } from './routes/vendor.$id'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
-import { Route as AuthenticatedMerchantDashboardRouteImport } from './routes/_authenticated/merchant_.dashboard'
-import { Route as AuthenticatedMerchantOrdersRouteImport } from './routes/_authenticated/merchant_.orders'
+import { Route as AuthenticatedMerchantSplatRouteImport } from './routes/_authenticated/merchant.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -281,17 +280,11 @@ const AuthenticatedInvoiceIdRoute = AuthenticatedInvoiceIdRouteImport.update({
   path: '/invoice/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedMerchantDashboardRoute =
-  AuthenticatedMerchantDashboardRouteImport.update({
-    id: '/merchant_/dashboard',
-    path: '/merchant/dashboard',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedMerchantOrdersRoute =
-  AuthenticatedMerchantOrdersRouteImport.update({
-    id: '/merchant_/orders',
-    path: '/merchant/orders',
-    getParentRoute: () => AuthenticatedRouteRoute,
+const AuthenticatedMerchantSplatRoute =
+  AuthenticatedMerchantSplatRouteImport.update({
+    id: '/$',
+    path: '/$',
+    getParentRoute: () => AuthenticatedMerchantRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -307,7 +300,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/account': typeof AuthenticatedAccountRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
-  '/merchant': typeof AuthenticatedMerchantRoute
+  '/merchant': typeof AuthenticatedMerchantRouteWithChildren
   '/orders': typeof AuthenticatedOrdersRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/admin/banners': typeof AdminBannersRoute
@@ -339,8 +332,7 @@ export interface FileRoutesByFullPath {
   '/vendor/$id': typeof VendorIdRoute
   '/admin/': typeof AdminIndexRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
-  '/merchant/dashboard': typeof AuthenticatedMerchantDashboardRoute
-  '/merchant/orders': typeof AuthenticatedMerchantOrdersRoute
+  '/merchant/$': typeof AuthenticatedMerchantSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -354,7 +346,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/account': typeof AuthenticatedAccountRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
-  '/merchant': typeof AuthenticatedMerchantRoute
+  '/merchant': typeof AuthenticatedMerchantRouteWithChildren
   '/orders': typeof AuthenticatedOrdersRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/admin/banners': typeof AdminBannersRoute
@@ -386,8 +378,7 @@ export interface FileRoutesByTo {
   '/vendor/$id': typeof VendorIdRoute
   '/admin': typeof AdminIndexRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
-  '/merchant/dashboard': typeof AuthenticatedMerchantDashboardRoute
-  '/merchant/orders': typeof AuthenticatedMerchantOrdersRoute
+  '/merchant/$': typeof AuthenticatedMerchantSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -404,7 +395,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
-  '/_authenticated/merchant': typeof AuthenticatedMerchantRoute
+  '/_authenticated/merchant': typeof AuthenticatedMerchantRouteWithChildren
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/wallet': typeof AuthenticatedWalletRoute
   '/admin/banners': typeof AdminBannersRoute
@@ -436,8 +427,7 @@ export interface FileRoutesById {
   '/vendor/$id': typeof VendorIdRoute
   '/admin/': typeof AdminIndexRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
-  '/_authenticated/merchant_/dashboard': typeof AuthenticatedMerchantDashboardRoute
-  '/_authenticated/merchant_/orders': typeof AuthenticatedMerchantOrdersRoute
+  '/_authenticated/merchant/$': typeof AuthenticatedMerchantSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -486,8 +476,7 @@ export interface FileRouteTypes {
     | '/vendor/$id'
     | '/admin/'
     | '/invoice/$id'
-    | '/merchant/dashboard'
-    | '/merchant/orders'
+    | '/merchant/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -533,8 +522,7 @@ export interface FileRouteTypes {
     | '/vendor/$id'
     | '/admin'
     | '/invoice/$id'
-    | '/merchant/dashboard'
-    | '/merchant/orders'
+    | '/merchant/$'
   id:
     | '__root__'
     | '/'
@@ -582,8 +570,7 @@ export interface FileRouteTypes {
     | '/vendor/$id'
     | '/admin/'
     | '/_authenticated/invoice/$id'
-    | '/_authenticated/merchant_/dashboard'
-    | '/_authenticated/merchant_/orders'
+    | '/_authenticated/merchant/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -923,43 +910,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/merchant_/dashboard': {
-      id: '/_authenticated/merchant_/dashboard'
-      path: '/merchant/dashboard'
-      fullPath: '/merchant/dashboard'
-      preLoaderRoute: typeof AuthenticatedMerchantDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/merchant_/orders': {
-      id: '/_authenticated/merchant_/orders'
-      path: '/merchant/orders'
-      fullPath: '/merchant/orders'
-      preLoaderRoute: typeof AuthenticatedMerchantOrdersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_authenticated/merchant/$': {
+      id: '/_authenticated/merchant/$'
+      path: '/$'
+      fullPath: '/merchant/$'
+      preLoaderRoute: typeof AuthenticatedMerchantSplatRouteImport
+      parentRoute: typeof AuthenticatedMerchantRoute
     }
   }
 }
 
+interface AuthenticatedMerchantRouteChildren {
+  AuthenticatedMerchantSplatRoute: typeof AuthenticatedMerchantSplatRoute
+}
+
+const AuthenticatedMerchantRouteChildren: AuthenticatedMerchantRouteChildren = {
+  AuthenticatedMerchantSplatRoute: AuthenticatedMerchantSplatRoute,
+}
+
+const AuthenticatedMerchantRouteWithChildren =
+  AuthenticatedMerchantRoute._addFileChildren(
+    AuthenticatedMerchantRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
-  AuthenticatedMerchantRoute: typeof AuthenticatedMerchantRoute
+  AuthenticatedMerchantRoute: typeof AuthenticatedMerchantRouteWithChildren
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedWalletRoute: typeof AuthenticatedWalletRoute
   AuthenticatedInvoiceIdRoute: typeof AuthenticatedInvoiceIdRoute
-  AuthenticatedMerchantDashboardRoute: typeof AuthenticatedMerchantDashboardRoute
-  AuthenticatedMerchantOrdersRoute: typeof AuthenticatedMerchantOrdersRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
-  AuthenticatedMerchantRoute: AuthenticatedMerchantRoute,
+  AuthenticatedMerchantRoute: AuthenticatedMerchantRouteWithChildren,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedWalletRoute: AuthenticatedWalletRoute,
   AuthenticatedInvoiceIdRoute: AuthenticatedInvoiceIdRoute,
-  AuthenticatedMerchantDashboardRoute: AuthenticatedMerchantDashboardRoute,
-  AuthenticatedMerchantOrdersRoute: AuthenticatedMerchantOrdersRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

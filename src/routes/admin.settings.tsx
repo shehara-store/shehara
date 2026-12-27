@@ -522,7 +522,7 @@ function AdminSettings() {
       <AdminCard title="إعدادات الفواتير">
         <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#0D3B4D]/10 bg-[#F6F2EE]/60 p-4">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D3B4D] text-white">
-            <FileText className="h-5 w-5 text-[#E2723A]" />
+            <FileText className="h-5 w-5 text-[#E5A93B]" />
           </div>
 
           <div>
@@ -545,7 +545,7 @@ function AdminSettings() {
           <div className="space-y-6">
             <section>
               <div className="mb-3 flex items-center gap-2">
-                <Settings2 className="h-4 w-4 text-[#E2723A]" />
+                <Settings2 className="h-4 w-4 text-[#E5A93B]" />
 
                 <h3 className="text-sm font-bold">
                   المعلومات الأساسية
@@ -962,7 +962,7 @@ function AdminSettings() {
                     return (
                       <label
                         key={key}
-                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-background p-3 text-xs transition hover:border-[#E2723A]/40"
+                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-background p-3 text-xs transition hover:border-[#E5A93B]/40"
                       >
                         <input
                           type="checkbox"

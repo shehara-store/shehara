@@ -78,7 +78,7 @@ type ProductReviewRow = {
 const BRAND = {
   teal: "#0D3B4D",
   dark: "#0A2A38",
-  orange: "#E2723A",
+  orange: "#E5A93B",
   cream: "#F6F2EE",
 } as const;
 
@@ -114,7 +114,7 @@ function ReviewItem({
             bg-[#0D3B4D]
             text-sm
             font-black
-            text-[#E2723A]
+            text-[#E5A93B]
           "
         >
           {(review.user_name?.trim().slice(0, 1) || "ع").toUpperCase()}
@@ -132,7 +132,7 @@ function ReviewItem({
                   key={index}
                   className={`h-3 w-3 ${
                     index < rating
-                      ? "fill-[#E2723A] text-[#E2723A]"
+                      ? "fill-[#E5A93B] text-[#E5A93B]"
                       : "text-slate-200"
                   }`}
                 />
@@ -865,8 +865,8 @@ function ProductDetail() {
           </button>
 
           <div className="min-w-0 px-4 text-center">
-            <p className="text-[8px] font-bold tracking-[0.2em] text-[#E2723A]">
-              SHEHARA
+            <p className="text-[8px] font-bold tracking-[0.2em] text-[#E5A93B]">
+              SHEHARA STORE
             </p>
 
             <p className="mt-0.5 truncate text-xs font-black text-white">
@@ -1015,7 +1015,7 @@ function ProductDetail() {
                     start-4
                     top-4
                     rounded-xl
-                    bg-[#E2723A]
+                    bg-[#E5A93B]
                     px-3
                     py-1.5
                     text-[10px]
@@ -1049,7 +1049,7 @@ function ProductDetail() {
                       transition
                       ${
                         activeImageIndex === index
-                          ? "border-[#E2723A]"
+                          ? "border-[#E5A93B]"
                           : "border-transparent"
                       }
                     `}
@@ -1080,8 +1080,8 @@ function ProductDetail() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[9px] font-black tracking-[0.16em] text-[#E2723A]">
-                    SHEHARA PRODUCT
+                  <p className="text-[9px] font-black tracking-[0.16em] text-[#E5A93B]">
+                    ضمان مباشر من شهارة ستور
                   </p>
 
                   <h1 className="mt-2 text-xl font-black leading-8 text-[#0A2A38] md:text-2xl">
@@ -1109,7 +1109,7 @@ function ProductDetail() {
                     active:scale-95
                     ${
                       favorite
-                        ? "border-[#E2723A]/30 bg-[#E2723A]/10 text-[#E2723A]"
+                        ? "border-[#E5A93B]/30 bg-[#E5A93B]/10 text-[#E5A93B]"
                         : "border-[#0D3B4D]/10 bg-[#F6F2EE] text-[#0D3B4D]"
                     }
                   `}
@@ -1126,7 +1126,7 @@ function ProductDetail() {
 
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-1.5">
-                  <Star className="h-4 w-4 fill-[#E2723A] text-[#E2723A]" />
+                  <Star className="h-4 w-4 fill-[#E5A93B] text-[#E5A93B]" />
 
                   <span className="text-xs font-black text-[#0A2A38]">
                     {averageRating > 0
@@ -1146,12 +1146,12 @@ function ProductDetail() {
                 <span className="text-[10px] font-bold text-slate-400">
                   {product.sales_count > 0
                     ? `${product.sales_count.toLocaleString("ar-EG")} عملية بيع`
-                    : "منتج من شهارة"}
+                    : "ضمان مباشر من شهارة ستور"}
                 </span>
               </div>
 
               <div className="mt-5 flex items-end gap-3">
-                <strong className="text-3xl font-black text-[#E2723A]">
+                <strong className="text-3xl font-black text-[#E5A93B]">
                   {formatPrice(product.price)}
                 </strong>
 
@@ -1214,7 +1214,7 @@ function ProductDetail() {
                           active:scale-95
                           ${
                             selectedSize === size
-                              ? "border-[#E2723A] bg-[#E2723A] text-white"
+                              ? "border-[#E5A93B] bg-[#E5A93B] text-white"
                               : "border-[#0D3B4D]/10 bg-white text-[#0A2A38]"
                           }
                         `}
@@ -1258,7 +1258,7 @@ function ProductDetail() {
                           active:scale-95
                           ${
                             selectedColor === color
-                              ? "border-[#E2723A] bg-[#E2723A] text-white"
+                              ? "border-[#E5A93B] bg-[#E5A93B] text-white"
                               : "border-[#0D3B4D]/10 bg-white text-[#0A2A38]"
                           }
                         `}
@@ -1328,7 +1328,7 @@ function ProductDetail() {
                     justify-center
                     gap-2
                     rounded-2xl
-                    bg-[#E2723A]
+                    bg-[#E5A93B]
                     px-4
                     text-xs
                     font-black
@@ -1362,7 +1362,7 @@ function ProductDetail() {
               "
             >
               <div className="flex items-center gap-2">
-                <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#0D3B4D] text-[#E2723A]">
+                <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#0D3B4D] text-[#E5A93B]">
                   <Sparkles className="h-4 w-4" />
                 </div>
 
@@ -1393,7 +1393,7 @@ function ProductDetail() {
                   شراء آمن
                 </h3>
                 <p className="mt-1 text-[9px] leading-5 text-slate-400">
-                  تجربة شراء موثوقة عبر شهارة.
+                  ضمان مباشر من شهارة ستور.
                 </p>
               </div>
 
@@ -1422,7 +1422,7 @@ function ProductDetail() {
         <section className="mt-6">
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
-              <p className="text-[9px] font-black tracking-[0.16em] text-[#E2723A]">
+              <p className="text-[9px] font-black tracking-[0.16em] text-[#E5A93B]">
                 REVIEWS
               </p>
 
@@ -1432,7 +1432,7 @@ function ProductDetail() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Star className="h-4 w-4 fill-[#E2723A] text-[#E2723A]" />
+              <Star className="h-4 w-4 fill-[#E5A93B] text-[#E5A93B]" />
               <span className="text-xs font-black text-[#0A2A38]">
                 {averageRating > 0
                   ? averageRating.toFixed(1)
@@ -1515,7 +1515,7 @@ function ProductDetail() {
                     <Star
                       className={`h-6 w-6 ${
                         value <= reviewRating
-                          ? "fill-[#E2723A] text-[#E2723A]"
+                          ? "fill-[#E5A93B] text-[#E5A93B]"
                           : "text-slate-200"
                       }`}
                     />
@@ -1549,7 +1549,7 @@ function ProductDetail() {
                 text-[#0A2A38]
                 outline-none
                 transition
-                focus:border-[#E2723A]/50
+                focus:border-[#E5A93B]/50
               "
             />
 
@@ -1595,7 +1595,7 @@ function ProductDetail() {
           <section className="mt-7 pb-8">
             <div className="mb-4 flex items-end justify-between">
               <div>
-                <p className="text-[9px] font-black tracking-[0.16em] text-[#E2723A]">
+                <p className="text-[9px] font-black tracking-[0.16em] text-[#E5A93B]">
                   DISCOVER MORE
                 </p>
 
@@ -1671,7 +1671,7 @@ function ProductDetail() {
               border
               ${
                 favorite
-                  ? "border-[#E2723A]/30 bg-[#E2723A]/10 text-[#E2723A]"
+                  ? "border-[#E5A93B]/30 bg-[#E5A93B]/10 text-[#E5A93B]"
                   : "border-[#0D3B4D]/10 bg-[#F6F2EE] text-[#0D3B4D]"
               }
             `}
@@ -1736,7 +1736,7 @@ function ProductDetail() {
               justify-center
               gap-2
               rounded-2xl
-              bg-[#E2723A]
+              bg-[#E5A93B]
               px-3
               text-[10px]
               font-black

@@ -180,7 +180,7 @@ const NAV = [
 
   {
     to: "/admin/users",
-    label: "المستخدمون والتجار",
+    label: "المستخدمون",
     icon: Users,
   },
 

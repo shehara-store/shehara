@@ -68,7 +68,7 @@ export function LocalProducts() {
           rotate-45
           rounded-[3rem]
           border
-          border-[#E2723A]/10
+          border-[#E5A93B]/10
         "
       />
 
@@ -82,7 +82,7 @@ export function LocalProducts() {
           h-64
           w-64
           rounded-full
-          bg-[#E2723A]/5
+          bg-[#E5A93B]/5
           blur-3xl
         "
       />
@@ -112,8 +112,8 @@ export function LocalProducts() {
                 w-8
                 place-items-center
                 rounded-xl
-                bg-[#E2723A]/15
-                text-[#E2723A]
+                bg-[#E5A93B]/15
+                text-[#E5A93B]
               "
             >
               <ShieldCheck
@@ -168,7 +168,7 @@ export function LocalProducts() {
             gap-1
             rounded-full
             border
-            border-[#E2723A]/20
+            border-[#E5A93B]/20
             bg-[#F6F2EE]/5
             px-3
             py-2
@@ -177,7 +177,7 @@ export function LocalProducts() {
             text-[#F6F2EE]
             backdrop-blur-sm
             transition
-            hover:bg-[#E2723A]/15
+            hover:bg-[#E5A93B]/15
           "
         >
           عرض الكل
@@ -239,7 +239,7 @@ export function LocalProducts() {
                   transition-all
                   duration-300
                   hover:-translate-y-1
-                  hover:border-[#E2723A]/25
+                  hover:border-[#E5A93B]/25
                   hover:bg-white/[0.1]
                   active:scale-[0.98]
                 "
@@ -306,12 +306,12 @@ export function LocalProducts() {
                         mb-1
                         w-fit
                         rounded-full
-                        bg-[#E2723A]/15
+                        bg-[#E5A93B]/15
                         px-2
                         py-1
                         text-[8px]
                         font-bold
-                        text-[#E2723A]
+                        text-[#E5A93B]
                       "
                     >
                       {
@@ -348,8 +348,8 @@ export function LocalProducts() {
                       className="
                         h-3.5
                         w-3.5
-                        fill-[#E2723A]
-                        text-[#E2723A]
+                        fill-[#E5A93B]
+                        text-[#E5A93B]
                       "
                     />
 
@@ -374,7 +374,7 @@ export function LocalProducts() {
                       pt-2
                       text-sm
                       font-extrabold
-                      text-[#E2723A]
+                      text-[#E5A93B]
                     "
                   >
                     {formatPrice(

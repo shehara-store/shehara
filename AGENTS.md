@@ -12,3 +12,5 @@
 - Keep guest-cart persistence separate from per-user cloud snapshots; otherwise sign-in merges duplicate purchases and expose another account's cart.
 - Use the shared semantic palette and stable mobile navigation cells; global link overlays must never intercept sibling actions.
 - Never obscure storefront content with global fetch or startup overlays; ask permissions only in account context, keeping shopping and checkout uninterrupted.
+- Single-store storefront: vendor tables stay in the database but no route or component may expose vendor, merchant or seller UI; old vendor/merchant URLs redirect.
+- Android packaging is a Capacitor shell that loads the published store URL (the app is server-rendered, so there is no static bundle); the `android/` folder is generated in CI, never committed.

@@ -325,7 +325,7 @@ function PopularCategoriesSection({
             place-items-center
             rounded-xl
             bg-[#0D3B4D]
-            text-[#E2723A]
+            text-[#E5A93B]
           "
         >
           <Grid2X2
@@ -410,7 +410,7 @@ function PopularCategoriesSection({
                   py-3
                   transition-all
                   hover:-translate-y-1
-                  hover:border-[#E2723A]/30
+                  hover:border-[#E5A93B]/30
                   hover:shadow-md
                   dark:bg-white/[0.035]
                 "
@@ -426,8 +426,8 @@ function PopularCategoriesSection({
                     text-[#0D3B4D]
                     transition-transform
                     group-hover:scale-105
-                    dark:bg-[#E2723A]/[0.08]
-                    dark:text-[#E2723A]
+                    dark:bg-[#E5A93B]/[0.08]
+                    dark:text-[#E5A93B]
                   "
                 >
                   <Grid2X2
@@ -493,7 +493,7 @@ function BannerSubSection({
           overflow-hidden
           rounded-[1.5rem]
           border
-          border-[#E2723A]/15
+          border-[#E5A93B]/15
           bg-[#0D3B4D]
           p-1
           shadow-[0_25px_60px_-38px_rgba(13,59,77,0.65)]
@@ -527,7 +527,7 @@ function MainBannerCopySection({
           overflow-hidden
           rounded-[1.5rem]
           border
-          border-[#E2723A]/15
+          border-[#E5A93B]/15
           bg-[#0D3B4D]
           p-1
           shadow-[0_25px_60px_-38px_rgba(13,59,77,0.65)]

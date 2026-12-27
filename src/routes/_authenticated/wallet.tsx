@@ -250,7 +250,7 @@ function WalletPage() {
             <p className="text-[7px] text-white/30">
               العملة
             </p>
-            <p className="mt-0.5 text-[10px] font-black text-[#E2723A]">
+            <p className="mt-0.5 text-[10px] font-black text-[#E5A93B]">
               {currencyCode === "SAR"
                 ? "ر.س"
                 : "ر.ي"}
@@ -278,7 +278,7 @@ function WalletPage() {
             <p className="text-[8px] text-white/35">
               الرصيد المتاح
             </p>
-            <p className="mt-1 truncate text-[11px] font-black text-[#E2723A]">
+            <p className="mt-1 truncate text-[11px] font-black text-[#E5A93B]">
               {formatWalletAmount(
                 currentBalance,
                 currencyCode,
@@ -310,9 +310,9 @@ function WalletPage() {
           <button
             type="button"
             onClick={() => setOpenTopup(true)}
-            className="group rounded-[18px] border border-[#E2723A]/20 bg-[#E2723A]/[0.07] p-4 text-start transition hover:-translate-y-0.5 hover:border-[#E2723A]/35"
+            className="group rounded-[18px] border border-[#E5A93B]/20 bg-[#E5A93B]/[0.07] p-4 text-start transition hover:-translate-y-0.5 hover:border-[#E5A93B]/35"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E2723A]/10 text-[#E2723A]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5A93B]/10 text-[#E5A93B]">
               <ArrowDownToLine className="h-5 w-5" />
             </span>
             <p className="mt-3 text-xs font-black">
@@ -461,7 +461,7 @@ function WalletPage() {
 
               <FormField label="صورة الإيصال" required>
                 <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/10 bg-[#0A2A38] px-3 text-[10px] text-white/40">
-                  <Upload className="h-4 w-4 text-[#E2723A]" />
+                  <Upload className="h-4 w-4 text-[#E5A93B]" />
                   <span className="truncate">
                     {receipt
                       ? receipt.name
@@ -512,7 +512,7 @@ function WalletPage() {
             </div>
 
             <div className="mt-3 flex items-start gap-2 rounded-xl bg-white/[0.035] p-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E2723A]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93B]" />
               <p className="text-[8px] leading-5 text-white/35">
                 يتم تسجيل طلب الشحن أولاً. لا يتم تعديل رصيدك إلا عبر عملية الاعتماد الآمنة في النظام.
               </p>
@@ -524,7 +524,7 @@ function WalletPage() {
                 busy ||
                 transferMethods.length === 0
               }
-              className="mt-3 h-12 w-full rounded-xl bg-[#E2723A] text-xs font-black text-white disabled:opacity-50"
+              className="mt-3 h-12 w-full rounded-xl bg-[#E5A93B] text-xs font-black text-white disabled:opacity-50"
             >
               {busy
                 ? "جارٍ إرسال الطلب..."
@@ -574,7 +574,7 @@ function WalletPage() {
                   </div>
 
                   <div className="shrink-0 text-start">
-                    <p className="text-[10px] font-black text-[#E2723A]">
+                    <p className="text-[10px] font-black text-[#E5A93B]">
                       {formatWalletAmount(
                         Number(request.amount),
                         request.currency,
@@ -623,7 +623,7 @@ function WalletPage() {
                 </p>
               </div>
             </div>
-            <Wallet className="h-4 w-4 text-[#E2723A]" />
+            <Wallet className="h-4 w-4 text-[#E5A93B]" />
           </div>
 
           {transactionsLoading ? (

@@ -479,7 +479,7 @@ function InvoicePage() {
             }
             className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B4D] px-4 py-2.5 text-xs font-bold text-white"
           >
-            <Share2 className="h-4 w-4 text-[#E2723A]" />
+            <Share2 className="h-4 w-4 text-[#E5A93B]" />
             مشاركة الفاتورة
           </button>
 

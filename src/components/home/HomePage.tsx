@@ -14,7 +14,6 @@ import { FlashSaleSection } from "@/components/home/FlashSaleSection";
 import { OffersSection } from "@/components/offers-section";
 import { BrandsSection } from "@/components/brands-section";
 import { LocalProducts } from "@/components/local-products";
-import { TopVendors } from "@/components/home/top-vendors";
 import { BannerCarousel4to1 } from "@/components/home/BannerCarousel4to1";
 import { DynamicHomeSection } from "@/components/home/DynamicHomeSection";
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card";
@@ -37,7 +36,6 @@ const BUILT_IN_SECTION_KEYS = new Set([
   "best_sellers",
   "new_arrivals",
   "brands",
-  "top_vendors",
   "local_products",
   "features",
 ]);
@@ -345,7 +343,6 @@ export function HomePage() {
       { key: "best_sellers", fallbackOrder: 80, content: <ProductRail title="الأكثر مبيعًا" eyebrow="اختيارات العملاء" products={bestSellers} loading={bestProductsLoading} /> },
       { key: "new_arrivals", fallbackOrder: 90, content: <ProductRail title="وصل حديثًا" eyebrow="أحدث الإضافات" products={newestProducts} loading={newestProductsLoading} /> },
       { key: "brands", fallbackOrder: 100, content: <SectionSurface><BrandsSection /></SectionSurface> },
-      { key: "top_vendors", fallbackOrder: 110, content: <SectionSurface><TopVendors /></SectionSurface> },
       { key: "local_products", fallbackOrder: 120, content: <SectionSurface><LocalProducts /></SectionSurface> },
     ];
 

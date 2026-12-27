@@ -455,7 +455,7 @@ function OrdersPage() {
                           }}
                           className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#0D3B4D] px-4 text-[11px] font-bold text-white"
                         >
-                          <FileText className="h-4 w-4 text-[#E2723A]" />
+                          <FileText className="h-4 w-4 text-[#E5A93B]" />
                           عرض الفاتورة الإلكترونية
                         </Link>
 
@@ -468,7 +468,7 @@ function OrdersPage() {
                           }
                           className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#0D3B4D]/15 bg-background px-4 text-[11px] font-bold text-[#0D3B4D]"
                         >
-                          <Share2 className="h-4 w-4 text-[#E2723A]" />
+                          <Share2 className="h-4 w-4 text-[#E5A93B]" />
                           مشاركة الفاتورة
                         </button>
                       </>

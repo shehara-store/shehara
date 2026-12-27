@@ -104,15 +104,7 @@ export const Route = createFileRoute(
     /*
      * التاجر.
      */
-    if (
-      isVendor &&
-      currentPath === "/account"
-    ) {
-      throw redirect({
-        to: "/merchant/dashboard",
-        replace: true,
-      });
-    }
+    /* شهارة ستور متجر واحد: لا توجد لوحة تاجر. */
 
     if (
       currentPath === "/merchant" &&
@@ -154,9 +146,7 @@ export const Route = createFileRoute(
       throw redirect({
         to: isAdmin
           ? "/admin"
-          : isVendor
-            ? "/merchant/dashboard"
-            : "/account",
+          : "/account",
         replace: true,
       });
     }

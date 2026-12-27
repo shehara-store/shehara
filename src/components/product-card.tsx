@@ -11,6 +11,7 @@ import {
   Check,
   ChevronLeft,
   Plus,
+  ShieldCheck,
   ShoppingBag,
   Star,
 } from "lucide-react";
@@ -326,6 +327,11 @@ export const ProductCard = memo(
               {product.name}
             </h3>
           </Link>
+
+          <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-accent-solid" aria-hidden="true" />
+            ضمان مباشر من شهارة ستور
+          </p>
 
           {/* التقييم */}
           <div className="mt-2.5 min-h-[18px]">

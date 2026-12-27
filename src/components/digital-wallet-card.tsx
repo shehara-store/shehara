@@ -70,15 +70,15 @@ export function DigitalWalletCard({
       </div>
 
       {/* زخرفة جانبية */}
-      <div className="absolute -left-14 -top-14 h-36 w-36 rounded-full border border-[#E2723A]/10" />
+      <div className="absolute -left-14 -top-14 h-36 w-36 rounded-full border border-[#E5A93B]/10" />
       <div className="absolute -bottom-20 -right-16 h-44 w-44 rounded-full border border-white/[0.05]" />
 
       <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2723A]/30 bg-[#E2723A]/10">
-              <span className="font-black text-xl leading-none text-[#E2723A]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5A93B]/30 bg-[#E5A93B]/10">
+              <span className="font-black text-xl leading-none text-[#E5A93B]">
                 ش
               </span>
             </div>
@@ -119,11 +119,11 @@ export function DigitalWalletCard({
               className="mt-0.5 flex items-baseline gap-1"
               dir="rtl"
             >
-              <span className="text-[24px] font-black tracking-tight text-[#E2723A] sm:text-[29px]">
+              <span className="text-[24px] font-black tracking-tight text-[#E5A93B] sm:text-[29px]">
                 {loading ? "••••" : formattedBalance}
               </span>
 
-              <span className="text-[10px] font-bold text-[#E2723A]/80">
+              <span className="text-[10px] font-bold text-[#E5A93B]/80">
                 {currencyLabel}
               </span>
             </div>
@@ -153,7 +153,7 @@ export function DigitalWalletCard({
       </div>
 
       {/* Orange highlight */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-l from-transparent via-[#E2723A]/60 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-l from-transparent via-[#E5A93B]/60 to-transparent" />
     </button>
   );
 }
