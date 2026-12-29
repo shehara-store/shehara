@@ -895,7 +895,7 @@ function RootShell({
       className="
         shehara-app
         bg-[#F8F9FA]
-        dark:bg-[#071B24]
+        dark:bg-[#0E4D64]
       "
     >
       <head>
@@ -918,7 +918,7 @@ function RootShell({
           antialiased
           selection:bg-[#E5A93B]/30
           selection:text-[#0A3D50]
-          dark:bg-[#071B24]
+          dark:bg-[#0E4D64]
           dark:text-[#F8F9FA]
           dark:selection:bg-[#E5A93B]/30
           dark:selection:text-[#F8F9FA]
@@ -958,7 +958,7 @@ function RootShell({
             min-h-screen
             overflow-x-hidden
             bg-[#F8F9FA]
-            dark:bg-[#071B24]
+            dark:bg-[#0E4D64]
           "
         >
           <HeritageWatermark />

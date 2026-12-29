@@ -20,7 +20,7 @@ export function BottomNav() {
             <Icon className="h-5 w-5" /><span>{label}</span>
           </Link>
         ))}
-        <Button variant="ghost" aria-label={`سلة المشتريات${count ? `، ${count} منتجات` : ""}`} aria-pressed={drawerOpen} onClick={() => setDrawerOpen(true)} className="relative h-14 flex-col gap-1 px-0 text-xs text-primary">
+        <Button variant="ghost" aria-label={`سلة المشتريات${count ? `، ${count} منتجات` : ""}`} aria-pressed={drawerOpen} onClick={() => setDrawerOpen(true)} className="relative h-14 flex-col gap-1 px-0 text-xs text-foreground">
           <span className="relative"><ShoppingCart className="h-5 w-5" />{count > 0 ? <span className="absolute -end-3 -top-2 grid min-h-4 min-w-4 place-items-center rounded-full bg-accent-solid px-1 text-[10px] text-accent-solid-foreground">{count > 99 ? "99+" : count}</span> : null}</span><span>السلة</span>
         </Button>
         {entries.slice(2).map(({ to, label, Icon, active }) => (
