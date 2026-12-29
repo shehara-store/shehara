@@ -16,6 +16,9 @@ dist-ssr
 .nitro
 *.local
 
+# Capacitor / Android (generated in CI)
+android/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
