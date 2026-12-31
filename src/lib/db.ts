@@ -184,6 +184,7 @@ export async function fetchCategories(): Promise<Category[]> {
       throw error;
     }
 
+    void offlinePutMany("categories", data ?? []).catch(() => {});
     return data ?? [];
   } catch (error) {
     console.warn(

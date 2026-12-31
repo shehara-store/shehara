@@ -1,3 +1,4 @@
+import { publicOfflineSnapshot } from "./public-offline-cache";
 import { supabase } from "@/integrations/supabase/client";
 import type { Product } from "@/lib/db";
 
@@ -40,6 +41,7 @@ export function offerPercent(product: OfferProduct): number {
 export async function fetchOfferProducts(
   limit = 60,
 ): Promise<OfferProduct[]> {
+  const products = await publicOfflineSnapshot(`offers:${limit}`, async () => {
   const { data, error } = await supabase
     .from("products")
     .select(OFFER_COLUMNS)
@@ -52,9 +54,12 @@ export async function fetchOfferProducts(
 
   if (error) throw error;
 
+  return (data ?? []) as unknown as OfferProduct[];
+  });
+
   const nowIso = Date.now();
 
-  return ((data ?? []) as unknown as OfferProduct[]).filter((product) => {
+  return products.filter((product) => {
     if (
       product.offer_end_date &&
       new Date(product.offer_end_date).getTime() < nowIso

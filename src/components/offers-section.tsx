@@ -57,11 +57,11 @@ export function OffersSection() {
   );
 
   return (
-    <section className="py-2">
+    <section className="py-5">
       <div className="px-4">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
-            <h2 className="truncate text-base font-bold text-foreground sm:text-lg">
+            <h2 className="truncate text-lg font-black text-foreground sm:text-lg">
               العروض اليومية
             </h2>
 
@@ -75,9 +75,9 @@ export function OffersSection() {
           </Button>
         </div>
 
-        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-2">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2">
           {offerProducts.map((product) => (
-            <div key={product.id} className="w-40 shrink-0 sm:w-48">
+            <div key={product.id} className="w-[46%] min-w-[148px] max-w-[210px] shrink-0 snap-start sm:w-48">
               <ProductCard product={product} />
             </div>
           ))}

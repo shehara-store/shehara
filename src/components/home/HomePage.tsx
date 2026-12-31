@@ -5,7 +5,7 @@ import {
   ArrowLeft,
   Grid2X2,
   PackageSearch,
-  Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 
 import { PromoSlider } from "@/components/promo-slider";
@@ -48,7 +48,7 @@ function SectionSurface({
   className?: string;
 }) {
   return (
-    <section className={`relative min-w-0 border-b border-border/60 ${className}`}>
+    <section className={`relative min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card ${className}`}>
       {children}
     </section>
   );
@@ -66,14 +66,14 @@ function SectionTitle({
   return (
     <div className="flex items-end justify-between gap-3 px-4 sm:px-5">
       <div className="min-w-0">
-        <p className="mb-1 text-[10px] font-bold text-accent-solid">{eyebrow}</p>
+        <p className="mb-1 text-xs font-bold text-accent-solid">{eyebrow}</p>
         <h2 className="text-base font-black tracking-tight text-foreground dark:text-foreground sm:text-lg">
           {title}
         </h2>
       </div>
       <Link
         to={to}
-        className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl px-2 text-[10px] font-extrabold text-foreground transition-colors hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-solid dark:text-accent-solid"
+        className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-2 text-xs font-extrabold text-foreground transition-colors hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-solid dark:text-accent-solid"
       >
         عرض الكل <ArrowLeft className="h-4 w-4" />
       </Link>
@@ -94,7 +94,7 @@ function CategoryShowcase({
     <SectionSurface className="p-4 sm:p-5">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="mb-1 text-[10px] font-bold text-accent-solid">اكتشف ما يناسبك</p>
+          <p className="mb-1 text-xs font-bold text-accent-solid">اكتشف ما يناسبك</p>
           <h2 className="text-base font-black text-foreground dark:text-foreground sm:text-lg">
             تسوّق حسب القسم
           </h2>
@@ -102,7 +102,7 @@ function CategoryShowcase({
         </div>
         <Link
           to="/products"
-          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl px-2 text-[10px] font-extrabold text-foreground hover:bg-primary/[0.06] dark:text-accent-solid"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-2 text-xs font-extrabold text-foreground hover:bg-primary/[0.06] dark:text-accent-solid"
         >
           كل المنتجات <ArrowLeft className="h-4 w-4" />
         </Link>
@@ -115,13 +115,13 @@ function CategoryShowcase({
           ))}
         </div>
       ) : visible.length ? (
-        <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
+        <div className="flex snap-x gap-3 overflow-x-auto overscroll-x-contain pb-2 sm:grid sm:grid-cols-4 lg:grid-cols-8">
           {visible.map((category) => (
             <Link
               key={category.id}
               to="/category/$slug"
               params={{ slug: category.slug }}
-              className="group min-w-0 rounded-2xl border border-primary/[0.07] bg-background p-1.5 text-center transition-colors hover:border-accent-solid/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-solid dark:border-border/[0.06] dark:bg-card/[0.035] sm:p-2"
+              className="group w-20 shrink-0 snap-start sm:w-auto min-w-0 rounded-2xl border border-primary/[0.07] bg-background p-1.5 text-center transition-colors hover:border-accent-solid/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-solid dark:border-border/[0.06] dark:bg-card/[0.035] sm:p-2"
             >
               <div className="aspect-square overflow-hidden rounded-xl bg-background dark:bg-primary">
                 {category.image_url ? (
@@ -139,7 +139,7 @@ function CategoryShowcase({
                   </div>
                 )}
               </div>
-              <span className="mt-2 block truncate text-[10px] font-extrabold text-foreground sm:text-[11px]">
+              <span className="mt-2 block truncate text-xs font-extrabold text-foreground sm:text-[11px]">
                 {category.name}
               </span>
             </Link>
@@ -193,10 +193,10 @@ function PopularCategories({
     <SectionSurface className="p-4 sm:p-5">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="mb-1 text-[10px] font-bold text-accent-solid">حسب المنتجات المتاحة</p>
+          <p className="mb-1 text-xs font-bold text-accent-solid">حسب المنتجات المتاحة</p>
           <h2 className="text-base font-black text-foreground dark:text-foreground sm:text-lg">أقسام تستحق الاستكشاف</h2>
         </div>
-        <Link to="/products" className="inline-flex min-h-9 items-center gap-1 rounded-xl px-2 text-[10px] font-extrabold text-foreground dark:text-accent-solid">
+        <Link to="/products" className="inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-xs font-extrabold text-foreground dark:text-accent-solid">
           استكشف <ArrowLeft className="h-4 w-4" />
         </Link>
       </div>
@@ -336,13 +336,13 @@ export function HomePage() {
       { key: "hero", fallbackOrder: 10, content: <PromoSlider /> },
       { key: "stories", fallbackOrder: 20, content: <StoriesCategories /> },
       { key: "categories", fallbackOrder: 30, content: <CategoryShowcase categories={categories} loading={categoriesLoading} /> },
-      { key: "popular_categories", fallbackOrder: 40, content: <PopularCategories categories={categories} products={bestProducts} /> },
+      { key: "popular_categories", fallbackOrder: 110, content: <PopularCategories categories={categories} products={bestProducts} /> },
       { key: "flash_sale", fallbackOrder: 50, content: <SectionSurface><FlashSaleSection /></SectionSurface> },
       { key: "offers", fallbackOrder: 60, content: <SectionSurface><OffersSection /></SectionSurface> },
       { key: "banners", fallbackOrder: 70, content: <SectionSurface className="border-accent-solid/15 bg-primary p-1"><div className="overflow-hidden rounded-[1.4rem]"><BannerCarousel4to1 /></div></SectionSurface> },
-      { key: "best_sellers", fallbackOrder: 80, content: <ProductRail title="الأكثر مبيعًا" eyebrow="اختيارات العملاء" products={bestSellers} loading={bestProductsLoading} /> },
+      { key: "best_sellers", fallbackOrder: 40, content: <ProductRail title="الأكثر مبيعًا" eyebrow="اختيارات العملاء" products={bestSellers} loading={bestProductsLoading} /> },
       { key: "new_arrivals", fallbackOrder: 90, content: <ProductRail title="وصل حديثًا" eyebrow="أحدث الإضافات" products={newestProducts} loading={newestProductsLoading} /> },
-      { key: "brands", fallbackOrder: 100, content: <SectionSurface><BrandsSection /></SectionSurface> },
+      { key: "brands", fallbackOrder: 80, content: <SectionSurface><BrandsSection /></SectionSurface> },
       { key: "local_products", fallbackOrder: 120, content: <SectionSurface><LocalProducts /></SectionSurface> },
     ];
 
@@ -376,7 +376,11 @@ export function HomePage() {
     <div dir="rtl" className="min-h-screen overflow-x-clip bg-background text-foreground">
       <div className="relative z-10">
         <SiteHeader />
-        <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-28 pt-2 sm:gap-8 sm:px-4 sm:pt-3 lg:px-5">
+        <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-3 pb-28 pt-2 sm:gap-6 sm:px-4 sm:pt-3 lg:px-5">
+          <div className="flex items-center gap-2 px-1 py-1 text-xs font-semibold text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
+            <span>اختيارات شهارة ستور · ضمان مباشر · تسوّق بثقة</span>
+          </div>
           {orderedSections.map((section) => (
             <div key={section.key} className="w-full min-w-0">
               {section.content}

@@ -1,3 +1,4 @@
+import { publicOfflineSnapshot } from "./public-offline-cache";
 import { supabase } from "@/integrations/supabase/client";
 
 export type Banner4to1 = {
@@ -199,6 +200,7 @@ export async function fetchSettings(): Promise<SiteSettings | null> {
 export async function fetchBanners(
   onlyActive = true,
 ): Promise<Banner[]> {
+  const load = async () => {
   let q = supabase
     .from("banners")
     .select(BANNER_COLUMNS);
@@ -207,11 +209,14 @@ export async function fetchBanners(
     q = q.eq("is_active", true);
   }
 
-  const { data } = await q
+  const { data, error } = await q
     .order("sort_order")
     .returns<Banner[]>();
 
+  if (error) throw error;
   return data ?? [];
+  };
+  return onlyActive ? publicOfflineSnapshot("banners", load) : load();
 }
 
 export async function fetchCouriers(
@@ -429,6 +434,7 @@ export function formatDateTime(value: string) {
 export async function fetchHomeSections(
   onlyActive = true,
 ): Promise<HomeSection[]> {
+  return publicOfflineSnapshot(`home-sections:${onlyActive}`, async () => {
   let q = supabase
     .from("home_sections")
     .select(HOME_SECTION_COLUMNS);
@@ -449,6 +455,7 @@ export async function fetchHomeSections(
   }
 
   return data ?? [];
+  });
 }
 
 export async function updateHomeSection(

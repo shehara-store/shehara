@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { Download, X } from "lucide-react";
@@ -11,6 +12,7 @@ export function InstallPrompt() {
   const [ios, setIos] = useState(false);
 
   useEffect(() => {
+    if (Capacitor.isNativePlatform()) return;
     const standalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       (navigator as { standalone?: boolean }).standalone === true;
@@ -44,9 +46,9 @@ export function InstallPrompt() {
         <X className="h-4 w-4" />
       </button>
       <div className="flex items-center gap-3">
-        <img src="/icon-192.png" alt="شهارة" className="h-14 w-14 shrink-0 rounded-2xl" />
+        <img src="/icon-192.png" alt="شهارة ستور" className="h-14 w-14 shrink-0 rounded-2xl" />
         <div className="min-w-0">
-          <p className="text-sm font-black text-foreground dark:text-foreground">ثبّت تطبيق شهارة</p>
+          <p className="text-sm font-black text-foreground dark:text-foreground">ثبّت تطبيق شهارة ستور</p>
           <p className="text-xs text-muted-foreground">
             {ios ? "اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»." : "وصول أسرع وإشعارات فورية من شاشتك الرئيسية."}
           </p>

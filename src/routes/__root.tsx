@@ -1,3 +1,4 @@
+import { registerStoreOffline } from "@/lib/offline-registration";
 import { InstallPrompt } from "@/components/install-prompt";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import {
@@ -1433,75 +1434,10 @@ function RootComponent() {
     context?.queryClient ??
     defaultQueryClient;
 
-  /**
-   * تسجيل Service Worker.
-   */
-
   useEffect(() => {
-    if (
-      !(
-        "serviceWorker" in
-        navigator
-      )
-    ) {
-      return;
-    }
-
-    const register =
-      () => {
-        void navigator.serviceWorker
-          .register(
-            "/sw.js",
-            {
-              scope: "/",
-            },
-          )
-          .then(
-            (
-              registration,
-            ) => {
-              console.log(
-                "Shehara Service Worker active:",
-                registration.scope,
-              );
-
-              void registerPushNotifications();
-            },
-          )
-          .catch(
-            (
-              error,
-            ) => {
-              console.error(
-                "Shehara Service Worker registration failed:",
-                error,
-              );
-            },
-          );
-      };
-
-    if (
-      document.readyState ===
-      "complete"
-    ) {
-      register();
-    } else {
-      window.addEventListener(
-        "load",
-        register,
-        {
-          once:
-            true,
-        },
-      );
-    }
-
-    return () => {
-      window.removeEventListener(
-        "load",
-        register,
-      );
-    };
+    void registerStoreOffline().then(registration => {
+      if (registration) void registerPushNotifications();
+    }).catch(() => { /* Storage refusal must not obscure the store. */ });
   }, []);
 
   return (

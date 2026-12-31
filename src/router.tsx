@@ -6,7 +6,12 @@ import { installChunkReloadGuard } from "./lib/chunk-reload";
 export const getRouter = () => {
   installChunkReloadGuard();
 
-  const queryClient = new QueryClient();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { networkMode: "offlineFirst", retry: 1 },
+      mutations: { networkMode: "online", retry: false },
+    },
+  });
 
 
   const router = createRouter({

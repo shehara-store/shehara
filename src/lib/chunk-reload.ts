@@ -24,6 +24,8 @@ function looksLikeStaleChunk(message: string): boolean {
 }
 
 function reloadOnce() {
+  // A missing chunk during disconnection is not a stale deployment.
+  if (!navigator.onLine) return;
   try {
     if (sessionStorage.getItem(RELOAD_FLAG)) return;
     sessionStorage.setItem(RELOAD_FLAG, "1");
