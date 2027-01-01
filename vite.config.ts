@@ -35,7 +35,7 @@ export default defineConfig({
           options: { cacheName: "shehara-static", expiration: { maxEntries: 150, maxAgeSeconds: 30 * 86400 } },
         },
         {
-          urlPattern: ({ request, url }) => request.destination === "image" && (url.origin === self.location.origin || (url.protocol === "https:" && url.pathname.startsWith("/storage/v1/object/public/"))),
+          urlPattern: ({ request, url }) => request.destination === "image" && ((url.origin === self.location.origin && (/^\/assets\//.test(url.pathname) || /^\/(?:logo[^/]*|icon[^/]*|favicon|app-background|splash-background)\.(?:png|jpg|webp|svg)$/.test(url.pathname))) || (url.protocol === "https:" && url.pathname.startsWith("/storage/v1/object/public/"))),
           handler: "CacheFirst",
           options: { cacheName: "shehara-images", cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 180, maxAgeSeconds: 14 * 86400 }, matchOptions: { ignoreVary: true } },
         },
