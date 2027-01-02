@@ -1,3 +1,4 @@
+import { authorizedSmsWebhook, smsOrderId } from "./webhook-auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SUPABASE_URL =
@@ -472,6 +473,14 @@ Deno.serve(
       );
     }
 
+    const webhookSecret = Deno.env.get("SMS_WEBHOOK_SECRET");
+    if (!webhookSecret || webhookSecret.length < 32) {
+      return json({ ok: false, error: "Webhook authentication is not configured" }, 503);
+    }
+    if (!(await authorizedSmsWebhook(request, webhookSecret))) {
+      return json({ ok: false, error: "Unauthorized" }, 401);
+    }
+
     try {
       const payload =
         (await request.json()) as WebhookPayload;
@@ -504,8 +513,14 @@ Deno.serve(
         });
       }
 
-      const order =
-        payload.record;
+      const orderId = smsOrderId(payload.record?.id);
+      if (!orderId) return json({ ok: false, error: "Invalid order event" }, 400);
+      // Recipients and current state always come from the database, never webhook fields.
+      const { data: order, error: orderError } = await supabaseAdmin
+        .from("orders")
+        .select("id,user_id,order_number,status,shipping_name,shipping_phone,shipping_city,shipping_district,shipping_details,shipping_landmark,courier_id")
+        .eq("id", orderId).maybeSingle<OrderRecord>();
+      if (orderError) throw orderError;
 
       if (!order) {
         return json(
@@ -516,6 +531,10 @@ Deno.serve(
               "missing_record",
           },
         );
+      }
+
+      if (payload.record?.status !== order.status) {
+        return json({ ok: true, skipped: true, reason: "stale_order_event" });
       }
 
       let results: unknown[] =
@@ -536,7 +555,7 @@ Deno.serve(
         const oldOrder =
           payload.old_record;
 
-        if (!oldOrder) {
+        if (!oldOrder || oldOrder.id !== order.id) {
           return json({
             ok: true,
             skipped: true,
@@ -560,21 +579,16 @@ Deno.serve(
           order.id,
         order_number:
           order.order_number,
-        results,
+        processed: results.length,
       });
     } catch (error) {
-      console.error(
-        "[send-order-sms]",
-        error,
-      );
+      console.error("[send-order-sms] Unable to process notification");
 
       return json(
         {
           ok: false,
           error:
-            error instanceof Error
-              ? error.message
-              : String(error),
+            "Unable to process order notification",
         },
         500,
       );

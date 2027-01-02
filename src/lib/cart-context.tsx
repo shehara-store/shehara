@@ -13,6 +13,7 @@ import { fetchProductsByIds, type Product } from "@/lib/db";
 import { useAuth } from "@/lib/auth-context";
 
 import { GUEST_CART_KEY, cartStorageKey, clampCartQuantity } from "@/lib/cart-storage";
+import { AccountRequestScope, type AccountLease } from "./account-request-scope";
 
 // Cart writes go straight to cart_items (owner RLS policy).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -20,7 +21,7 @@ async function cartRpc(name: string, args: Record<string, any> = {}): Promise<{ 
   const db = supabase as any; // eslint-disable-line @typescript-eslint/no-explicit-any
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
-  if (!uid) return { error: new Error("not signed in") };
+  if (!uid || uid !== args.p_expected_user_id) return { error: new Error("تغيّر الحساب؛ أعد المحاولة.") };
   if (name === "cart_add_item_atomic") {
     let q = db.from("cart_items").select("id,quantity").eq("user_id", uid).eq("product_id", args.p_product_id);
     q = args.p_size == null ? q.is("size", null) : q.eq("size", args.p_size);
@@ -126,8 +127,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const mergedFor = useRef<string | null>(null);
   const storageKey = cartStorageKey(user?.id ?? null);
+  const scope = useRef(new AccountRequestScope()).current;
+  scope.setOwner(storageKey);
+  const [stateOwner, setStateOwner] = useState("");
+  const visibleLines = stateOwner === storageKey ? lines : [];
 
-  const hydrateProducts = useCallback(async (current: CartLine[]) => {
+  const hydrateProducts = useCallback(async (current: CartLine[], lease: AccountLease = scope.capture(storageKey)) => {
+    if (!scope.owns(lease)) return;
     const ids = Array.from(new Set(current.map((line) => line.product_id)));
     if (ids.length === 0) {
       setProducts({});
@@ -135,6 +141,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     try {
       const rows = await fetchProductsByIds(ids);
+      if (!scope.current(lease)) return;
       setProducts((previous) => ({
         ...previous,
         ...Object.fromEntries(rows.map((product) => [product.id, product])),
@@ -142,7 +149,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.warn("[Cart] product hydration failed:", error);
     }
-  }, []);
+  }, [scope, storageKey]);
 
   const loadDbCart = useCallback(async (userId: string) => {
     const { data, error } = await supabase
@@ -156,30 +163,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refresh = useCallback(async () => {
+    const lease = scope.begin(storageKey);
+    if (!scope.owns(lease)) return;
     setLoading(true);
     try {
       if (user && navigator.onLine) {
         const next = await loadDbCart(user.id);
+        if (!scope.current(lease)) return;
+        setStateOwner(storageKey);
         setLines(next);
         writeLocal(next, storageKey);
-        await hydrateProducts(next);
+        await hydrateProducts(next, lease);
       } else {
         const local = readLocal(storageKey);
+        if (!scope.current(lease)) return;
+        setStateOwner(storageKey);
         setLines(local);
-        await hydrateProducts(local);
+        await hydrateProducts(local, lease);
       }
     } catch (error) {
       console.warn("[Cart] cloud refresh failed; using local cart:", error);
+      if (!scope.current(lease)) return;
       const local = readLocal(storageKey);
+      setStateOwner(storageKey);
       setLines(local);
-      await hydrateProducts(local);
+      await hydrateProducts(local, lease);
     } finally {
-      setLoading(false);
+      if (scope.current(lease)) setLoading(false);
     }
-  }, [user, storageKey, loadDbCart, hydrateProducts]);
+  }, [user, storageKey, loadDbCart, hydrateProducts, scope]);
 
   useEffect(() => {
     let cancelled = false;
+    const lease = scope.capture(storageKey);
+    const valid = () => !cancelled && scope.owns(lease);
+    setLines([]); setProducts({}); setStateOwner(storageKey);
 
     async function mergeGuestCart() {
       if (!user || !navigator.onLine) {
@@ -197,13 +215,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (local.length > 0) {
         try {
           for (const line of local) {
-            if (cancelled) return;
+            if (!valid()) return;
             const result = await cartRpc("cart_add_item_atomic", {
+              p_expected_user_id: user.id,
               p_product_id: line.product_id,
               p_quantity: clampQuantity(line.quantity),
               p_size: line.size,
               p_color: line.color,
             });
+            if (!valid()) return;
             throwIfCartWriteFailed(result);
             // Checkpoint each successful line so a later retry cannot add it twice.
             writeLocal(readLocal().filter((pendingLine) => pendingLine.id !== line.id));
@@ -216,15 +236,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
           console.warn("[Cart] guest cart merge failed; local copy retained:", error);
         }
       }
-      if (!cancelled) await refresh();
+      if (valid()) await refresh();
     }
 
     void mergeGuestCart();
     return () => { cancelled = true; };
-  }, [user, refresh]);
+  }, [user, refresh, scope, storageKey]);
 
   const addItem = useCallback<CartContextValue["addItem"]>(
     async ({ productId, quantity = 1, size = null, color = null, openDrawer = false }) => {
+      if (!scope.owns(scope.capture(storageKey))) return;
       if (user && !navigator.onLine) throw new Error("اتصل بالإنترنت لحفظ تغييرات السلة.");
       if (openDrawer) setDrawerOpen(true);
       const safeQuantity = clampQuantity(quantity);
@@ -244,6 +265,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (user && navigator.onLine) {
         try {
           const result = await cartRpc("cart_add_item_atomic", {
+            p_expected_user_id: user.id,
             p_product_id: productId,
             p_quantity: safeQuantity,
             p_size: size,
@@ -270,11 +292,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setLines(local);
       await hydrateProducts(local);
     },
-    [user, refresh, hydrateProducts],
+    [user, refresh, hydrateProducts, scope, storageKey],
   );
 
   const updateQuantity = useCallback<CartContextValue["updateQuantity"]>(
     async (lineId, quantity) => {
+      if (!scope.owns(scope.capture(storageKey))) return;
       if (user && !navigator.onLine) throw new Error("اتصل بالإنترنت لحفظ تغييرات السلة.");
       if (quantity < 1) {
         await removeItem(lineId);
@@ -285,7 +308,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       if (user && navigator.onLine) {
         try {
-          const result = await cartRpc("cart_set_quantity", { p_line_id: lineId, p_quantity: safeQuantity });
+          const result = await cartRpc("cart_set_quantity", { p_expected_user_id: user.id, p_line_id: lineId, p_quantity: safeQuantity });
           throwIfCartWriteFailed(result);
           await refresh();
         } catch (error) {
@@ -299,16 +322,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       writeLocal(local);
       setLines(local);
     },
-    [user, refresh],
+    [user, refresh, scope, storageKey],
   );
 
   const removeItem = useCallback<CartContextValue["removeItem"]>(
     async (lineId) => {
+      if (!scope.owns(scope.capture(storageKey))) return;
       if (user && !navigator.onLine) throw new Error("اتصل بالإنترنت لحفظ تغييرات السلة.");
       setLines((previous) => previous.filter((line) => line.id !== lineId));
       if (user && navigator.onLine) {
         try {
-          const result = await cartRpc("cart_remove_item", { p_line_id: lineId });
+          const result = await cartRpc("cart_remove_item", { p_expected_user_id: user.id, p_line_id: lineId });
           throwIfCartWriteFailed(result);
           await refresh();
         } catch (error) {
@@ -322,16 +346,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       writeLocal(local);
       setLines(local);
     },
-    [user, refresh],
+    [user, refresh, scope, storageKey],
   );
 
   const clearCart = useCallback(async () => {
+    if (!scope.owns(scope.capture(storageKey))) return;
     if (user && !navigator.onLine) throw new Error("اتصل بالإنترنت لحفظ تغييرات السلة.");
     setLines([]);
     writeLocal([], storageKey);
     if (user && navigator.onLine) {
       try {
-        const result = await cartRpc("cart_clear");
+        const result = await cartRpc("cart_clear", { p_expected_user_id: user.id });
         throwIfCartWriteFailed(result);
         await refresh();
       } catch (error) {
@@ -342,27 +367,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return;
     }
     setProducts({});
-  }, [user, storageKey, refresh]);
+  }, [user, storageKey, refresh, scope]);
 
   const getItemQuantity = useCallback((productId: string, size: string | null = null, color: string | null = null) => {
     const key = lineKey(productId, size, color);
-    const found = lines.find((line) => lineKey(line.product_id, line.size, line.color) === key);
+    const found = visibleLines.find((line) => lineKey(line.product_id, line.size, line.color) === key);
     return found?.quantity ?? 0;
-  }, [lines]);
+  }, [visibleLines]);
 
   const items = useMemo<CartItem[]>(
-    () => lines.map((line) => {
+    () => visibleLines.map((line) => {
       const product = products[line.product_id];
       return product ? { ...line, product } : null;
     }).filter((value): value is CartItem => value !== null),
-    [lines, products],
+    [visibleLines, products],
   );
 
   const value = useMemo<CartContextValue>(() => ({
     items,
-    count: lines.reduce((sum, line) => sum + line.quantity, 0),
+    count: visibleLines.reduce((sum, line) => sum + line.quantity, 0),
     total: items.reduce((sum, item) => sum + (item.product?.price ?? 0) * item.quantity, 0),
-    loading,
+    loading: stateOwner !== storageKey || loading,
     drawerOpen,
     setDrawerOpen,
     addItem,
@@ -371,7 +396,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     clearCart,
     refresh,
     getItemQuantity,
-  }), [items, lines, loading, drawerOpen, addItem, updateQuantity, removeItem, clearCart, refresh, getItemQuantity]);
+  }), [items, visibleLines, stateOwner, storageKey, loading, drawerOpen, addItem, updateQuantity, removeItem, clearCart, refresh, getItemQuantity]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

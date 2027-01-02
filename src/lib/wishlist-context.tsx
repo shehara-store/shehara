@@ -1,16 +1,7 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
-
-const WISHLIST_STORAGE_KEY = "shehara_wishlist_v1";
+import { AccountRequestScope, GUEST_WISHLIST_KEY, normalizeWishlist, wishlistStorageKey } from "./account-request-scope";
 
 type WishlistContextValue = {
   wishlistIds: string[];
@@ -19,152 +10,112 @@ type WishlistContextValue = {
   isInWishlist: (productId: string) => boolean;
   refreshWishlist: () => Promise<void>;
 };
-
 const WishlistContext = createContext<WishlistContextValue | null>(null);
-
-function readLocalWishlist(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
-    const parsed = raw ? (JSON.parse(raw) as string[]) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+function readLocal(key: string): string[] {
+  if (typeof window === 'undefined') return [];
+  try { return normalizeWishlist(JSON.parse(window.localStorage.getItem(key) ?? '[]')); }
+  catch { return []; }
 }
-
-function writeLocalWishlist(ids: string[]) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(ids));
-  } catch (e) {
-    console.error("Local wishlist storage error:", e);
-  }
+function writeLocal(key: string, ids: string[]): void {
+  if (typeof window === 'undefined') return;
+  try { window.localStorage.setItem(key, JSON.stringify(ids)); }
+  catch { /* Storage refusal must not break shopping. */ }
 }
-
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
-  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  // جلب المفضلة من السيرفر أو التخزين المحلي
+  const userId = user?.id ?? null;
+  const owner = wishlistStorageKey(userId);
+  const scope = useRef(new AccountRequestScope()).current;
+  scope.setOwner(owner);
+  const [state, setState] = useState<{ owner: string; ids: string[]; loading: boolean }>({ owner: '', ids: [], loading: false });
+  // Never render another account's snapshot while effects are still pending.
+  const wishlistIds = state.owner === owner ? state.ids : [];
+  const idsRef = useRef(wishlistIds);
+  idsRef.current = wishlistIds;
   const refreshWishlist = useCallback(async () => {
-    setLoading(true);
+    const lease = scope.begin(owner);
+    if (!scope.owns(lease)) return;
+    setState(previous => ({ owner, ids: previous.owner === owner ? previous.ids : [], loading: true }));
     try {
-      if (user && navigator.onLine) {
-        const { data } = await supabase
-          .from("wishlists")
-          .select("product_id")
-          .eq("user_id", user.id);
-
-        const serverIds = data ? data.map((item) => item.product_id) : [];
-        setWishlistIds(serverIds);
-        writeLocalWishlist(serverIds);
-      } else {
-        setWishlistIds(readLocalWishlist());
+      let ids = readLocal(owner);
+      if (userId && navigator.onLine) {
+        const { data, error } = await supabase.from('wishlists').select('product_id').eq('user_id', userId);
+        if (error) throw error;
+        ids = normalizeWishlist(data?.map(item => item.product_id));
       }
-    } catch (err) {
-      console.warn("Error fetching wishlist:", err);
-      setWishlistIds(readLocalWishlist());
-    } finally {
-      setLoading(false);
+      if (!scope.current(lease)) return;
+      writeLocal(owner, ids);
+      setState({ owner, ids, loading: false });
+    } catch {
+      if (scope.current(lease)) setState({ owner, ids: readLocal(owner), loading: false });
     }
-  }, [user]);
-
-  // مزامنة المفضلة المحلية مع الحساب عند الدخول
+  }, [userId, owner, scope]);
   useEffect(() => {
-    async function syncWishlist() {
-      if (user && navigator.onLine) {
-        const local = readLocalWishlist();
-        if (local.length > 0) {
-          try {
-            const { data: existing } = await supabase
-              .from("wishlists")
-              .select("product_id")
-              .eq("user_id", user.id);
-
-            const existingSet = new Set(existing?.map((e) => e.product_id) || []);
-            const newEntries = local.filter((id) => !existingSet.has(id));
-
-            if (newEntries.length > 0) {
-              await supabase.from("wishlists").insert(
-                newEntries.map((productId) => ({
-                  user_id: user.id,
-                  product_id: productId,
-                }))
+    const lease = scope.capture(owner);
+    let cancelled = false;
+    const valid = () => !cancelled && scope.owns(lease);
+    async function syncGuest() {
+      try {
+        if (userId && navigator.onLine) {
+          // The legacy mixed key is deliberately never imported into any account.
+          const guest = readLocal(GUEST_WISHLIST_KEY);
+          if (guest.length) {
+            const { data: auth, error: authError } = await supabase.auth.getUser();
+            if (!valid()) return;
+            if (authError || auth.user?.id !== userId) throw new Error('تغيّر الحساب؛ أعد المحاولة.');
+            const { data, error } = await supabase.from('wishlists').select('product_id').eq('user_id', userId);
+            if (!valid()) return;
+            if (error) throw error;
+            const existing = new Set(data?.map(item => item.product_id));
+            const missing = guest.filter(id => !existing.has(id));
+            if (missing.length) {
+              const { error: insertError } = await supabase.from('wishlists').upsert(
+                missing.map(product_id => ({ user_id: userId, product_id })),
+                { onConflict: 'user_id,product_id', ignoreDuplicates: true },
               );
+              if (!valid()) return;
+              if (insertError) throw insertError;
             }
-          } catch (e) {
-            console.warn("Failed to sync local wishlist with DB:", e);
+            writeLocal(GUEST_WISHLIST_KEY, readLocal(GUEST_WISHLIST_KEY).filter(id => !guest.includes(id)));
           }
         }
-      }
-      await refreshWishlist();
+      } catch { /* Keep genuine guest choices for a later retry. */ }
+      if (valid()) await refreshWishlist();
     }
-
-    void syncWishlist();
-  }, [user, refreshWishlist]);
-
-  // إضافة أو إزالة المنتج من المفضلة
-  const toggleWishlist = useCallback(
-    async (productId: string) => {
-      const exists = wishlistIds.includes(productId);
-      const updated = exists
-        ? wishlistIds.filter((id) => id !== productId)
-        : [...wishlistIds, productId];
-
-      // تحديث متفائل فوري للواجهة
-      setWishlistIds(updated);
-      writeLocalWishlist(updated);
-
-      if (user && navigator.onLine) {
-        try {
-          if (exists) {
-            await supabase
-              .from("wishlists")
-              .delete()
-              .eq("user_id", user.id)
-              .eq("product_id", productId);
-          } else {
-            await supabase.from("wishlists").insert({
-              user_id: user.id,
-              product_id: productId,
-            });
-          }
-        } catch (e) {
-          console.warn("Wishlist toggle DB error:", e);
-          await refreshWishlist(); // إعادة المزامنة في حال فشل الطلب
-        }
+    void syncGuest();
+    return () => { cancelled = true; };
+  }, [userId, owner, scope, refreshWishlist]);
+  const toggleWishlist = useCallback(async (productId: string) => {
+    const lease = scope.capture(owner);
+    if (!scope.owns(lease)) return;
+    const previous = idsRef.current;
+    const exists = previous.includes(productId);
+    const updated = exists ? previous.filter(id => id !== productId) : [...previous, productId];
+    idsRef.current = updated;
+    setState({ owner, ids: updated, loading: false });
+    writeLocal(owner, updated);
+    if (userId && navigator.onLine) {
+      try {
+        const { data: auth, error: authError } = await supabase.auth.getUser();
+        if (!scope.owns(lease)) return;
+        if (authError || auth.user?.id !== userId) throw new Error('تغيّر الحساب؛ أعد المحاولة.');
+        const result = exists
+          ? await supabase.from('wishlists').delete().eq('user_id', userId).eq('product_id', productId)
+          : await supabase.from('wishlists').upsert({ user_id: userId, product_id: productId }, { onConflict: 'user_id,product_id', ignoreDuplicates: true });
+        if (!scope.owns(lease)) return;
+        if (result.error) throw result.error;
+      } catch (error) {
+        if (scope.owns(lease)) { await refreshWishlist(); throw error; }
       }
-    },
-    [user, wishlistIds, refreshWishlist]
-  );
-
-  const isInWishlist = useCallback(
-    (productId: string) => wishlistIds.includes(productId),
-    [wishlistIds]
-  );
-
-  const value = useMemo(
-    () => ({
-      wishlistIds,
-      loading,
-      toggleWishlist,
-      isInWishlist,
-      refreshWishlist,
-    }),
-    [wishlistIds, loading, toggleWishlist, isInWishlist, refreshWishlist]
-  );
-
-  return (
-    <WishlistContext.Provider value={value}>
-      {children}
-    </WishlistContext.Provider>
-  );
+    }
+  }, [userId, owner, scope, refreshWishlist]);
+  const value = useMemo(() => ({ wishlistIds, loading: state.owner !== owner || state.loading,
+    toggleWishlist, isInWishlist: (id: string) => wishlistIds.includes(id), refreshWishlist,
+  }), [wishlistIds, state.owner, state.loading, owner, toggleWishlist, refreshWishlist]);
+  return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>;
 }
-
 export function useWishlist(): WishlistContextValue {
-  const ctx = useContext(WishlistContext);
-  if (!ctx) throw new Error("useWishlist must be used inside WishlistProvider");
-  return ctx;
+  const value = useContext(WishlistContext);
+  if (!value) throw new Error('useWishlist must be used inside WishlistProvider');
+  return value;
 }

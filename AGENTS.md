@@ -16,3 +16,5 @@
 - Android packaging is a Capacitor shell that loads the published store URL (the app is server-rendered, so there is no static bundle); the `android/` folder is generated in CI, never committed.
 
 - Generate the offline worker with vite-plugin-pwa; register through offline-registration only, exclude preview hosts and private documents, and keep push handlers separately imported to preserve notifications.
+
+- Keep review-only security SQL and synthetic database tests under `security/`, outside managed migration history; apply approved SQL only through the migration tool to avoid unintended live changes.
