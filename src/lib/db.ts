@@ -22,6 +22,9 @@ export type Category = {
   icon: string;
   image_url: string | null;
   sort_order: number;
+  parent_id?: string | null;
+  is_active?: boolean;
+  description?: string | null;
 };
 
 export type Product = {
@@ -114,7 +117,7 @@ const PRODUCT_COLUMNS = [
 ].join(",");
 
 const CATEGORY_COLUMNS =
-  "id,slug,name,icon,image_url,sort_order";
+  "id,slug,name,icon,image_url,sort_order,parent_id,is_active,description";
 
 const sel = (value: string): string => value;
 
