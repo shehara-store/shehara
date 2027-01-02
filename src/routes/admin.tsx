@@ -23,6 +23,8 @@ import {
   ReceiptText,
   Settings,
   Users,
+  Truck,
+  Truck,
   Bell,
   Bike,
   MessagesSquare,
@@ -134,6 +136,18 @@ const NAV = [
     to: "/admin/categories",
     label: "الفئات والماركات",
     icon: LayoutGrid,
+  },
+
+  {
+    to: "/admin/suppliers",
+    label: "الموردون والشركاء",
+    icon: Truck,
+  },
+
+  {
+    to: "/admin/suppliers",
+    label: "الموردون والشركاء",
+    icon: Truck,
   },
 
   {

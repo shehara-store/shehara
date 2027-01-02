@@ -139,6 +139,17 @@ function CategoryPage() {
           </div>
         </section>
 
+        {categories.some((item) => item.parent_id === category.id && item.is_active !== false) ? (
+          <section aria-label="الأقسام الفرعية" className="mt-4 px-3 sm:px-5">
+            <h2 className="mb-2 text-xs font-black text-[#0E4D64] dark:text-white">تصفح الأقسام الفرعية</h2>
+            <div className="flex flex-wrap gap-2">
+              {categories.filter((item) => item.parent_id === category.id && item.is_active !== false).map((item) => (
+                <Link key={item.id} to="/category/$slug" params={{ slug: item.slug }} className="inline-flex min-h-9 items-center rounded-full border border-[#0E4D64]/10 bg-white px-3 text-[10px] font-bold text-[#0E4D64] hover:border-[#E5A93B]/50 dark:bg-[#0A2A38] dark:text-white">{item.name}</Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {categories.length > 1 ? (
           <section aria-label="تصفح الأقسام الأخرى" className="mt-4 px-3 sm:px-5">
             <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">

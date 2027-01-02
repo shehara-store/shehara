@@ -20,7 +20,7 @@ type BrandRow = {
   sort_order: number;
 };
 
-const emptyCat = { slug: "", name: "", icon: "Shirt", image_url: "", sort_order: 0 };
+const emptyCat = { slug: "", name: "", icon: "Shirt", image_url: "", sort_order: 0, parent_id: null as string | null, is_active: true, description: "" };
 const emptyBrand = { slug: "", name: "", logo_url: "", is_active: true, sort_order: 0 };
 
 export function AdminCategories() {
@@ -35,7 +35,7 @@ export function AdminCategories() {
 
   const load = useCallback(async () => {
     const [cRes, bRes] = await Promise.all([
-      supabase.from("categories").select("id,slug,name,icon,image_url,sort_order").order("sort_order"),
+      supabase.from("categories").select("id,slug,name,icon,image_url,sort_order,parent_id,is_active,description").order("sort_order"),
       supabase.from("brands").select("id,slug,name,logo_url,is_active,sort_order").order("sort_order"),
     ]);
 
@@ -88,6 +88,9 @@ export function AdminCategories() {
       icon: editingCat.icon,
       image_url: editingCat.image_url || null,
       sort_order: editingCat.sort_order,
+      parent_id: editingCat.parent_id || null,
+      is_active: editingCat.is_active,
+      description: editingCat.description?.trim() || null,
     };
     const { error } = editingCat.id
       ? await supabase.from("categories").update(payload).eq("id", editingCat.id)
@@ -163,7 +166,7 @@ export function AdminCategories() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium text-foreground">{r.name}</p>
                 <p dir="ltr" className="text-[11px] text-muted-foreground">
-                  {r.slug} · {r.icon}
+                  {r.slug} · {r.icon} · {r.parent_id ? "فرعية" : "رئيسية"} · {r.is_active === false ? "موقوفة" : "نشطة"} · {r.parent_id ? "فرعية" : "رئيسية"} · {r.is_active === false ? "موقوفة" : "نشطة"}
                 </p>
               </div>
               <button
@@ -252,6 +255,26 @@ export function AdminCategories() {
               </Field>
             </div>
 
+            <Field label="القسم الرئيسي (اتركه فارغاً للقسم الرئيسي)">
+              <select className={inputCls} value={editingCat.parent_id ?? ""} onChange={(e) => setEditingCat({ ...editingCat, parent_id: e.target.value || null })}>
+                <option value="">قسم رئيسي</option>
+                {categories.filter((c) => c.id !== editingCat.id && !c.parent_id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </Field>
+            <Field label="وصف مختصر">
+              <input className={inputCls} value={editingCat.description ?? ""} onChange={(e) => setEditingCat({ ...editingCat, description: e.target.value })} />
+            </Field>
+            <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={editingCat.is_active !== false} onChange={(e) => setEditingCat({ ...editingCat, is_active: e.target.checked })} /> فئة نشطة وتظهر للمتسوقين</label>
+            <Field label="القسم الرئيسي (اتركه فارغاً للقسم الرئيسي)">
+              <select className={inputCls} value={editingCat.parent_id ?? ""} onChange={(e) => setEditingCat({ ...editingCat, parent_id: e.target.value || null })}>
+                <option value="">قسم رئيسي</option>
+                {categories.filter((c) => c.id !== editingCat.id && !c.parent_id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </Field>
+            <Field label="وصف مختصر">
+              <input className={inputCls} value={editingCat.description ?? ""} onChange={(e) => setEditingCat({ ...editingCat, description: e.target.value })} />
+            </Field>
+            <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={editingCat.is_active !== false} onChange={(e) => setEditingCat({ ...editingCat, is_active: e.target.checked })} /> فئة نشطة وتظهر للمتسوقين</label>
             <Field label="الترتيب">
               <input
                 type="number"

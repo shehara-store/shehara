@@ -132,9 +132,11 @@ const formSchema = z
         "يرجى اختيار الفئة",
       ),
 
-    vendor_id: z
-      .string()
-      .nullable(),
+    vendor_id: z.string().nullable(),
+    supplier_id: z.string().nullable(),
+    supply_model: z.enum(["wholesale", "profit_share"]),
+    supplier_cost: numberField,
+    profit_share_percentage: numberField.max(100, "النسبة لا يمكن أن تتجاوز 100%"),
 
     price: numberField,
 
@@ -245,6 +247,10 @@ type ProductRow =
       | null;
   };
 
+type SupplierOption = { id: string; name: string; city: string; supply_model: "wholesale" | "profit_share"; is_active: boolean };
+
+type SupplierOption = { id: string; name: string; city: string; supply_model: "wholesale" | "profit_share"; is_active: boolean };
+
 type VendorRow = {
   id: string;
   user_id:
@@ -266,6 +272,10 @@ const EMPTY_FORM:
   name: "",
   category_id: "",
   vendor_id: null,
+  supplier_id: null,
+  supply_model: "wholesale",
+  supplier_cost: 0,
+  profit_share_percentage: 50,
   price: 0,
   old_price: 0,
   price_sar: 0,
@@ -385,8 +395,11 @@ function productToForm(
     category_id:
       p.category_id ?? "",
 
-    vendor_id:
-      p.vendor_id ?? null,
+    vendor_id: p.vendor_id ?? null,
+    supplier_id: (p as ProductRow & { supplier_id?: string | null }).supplier_id ?? null,
+    supply_model: ((p as ProductRow & { supply_model?: "wholesale" | "profit_share" | null }).supply_model ?? "wholesale"),
+    supplier_cost: toNumber((p as ProductRow & { supplier_cost?: number | null }).supplier_cost),
+    profit_share_percentage: toNumber((p as ProductRow & { profit_share_percentage?: number | null }).profit_share_percentage ?? 50),
 
     price:
       p.price,
@@ -574,12 +587,8 @@ export function AdminProducts() {
     Category[]
   >([]);
 
-  const [
-    vendors,
-    setVendors,
-  ] = useState<
-    VendorRow[]
-  >([]);
+  const [vendors, setVendors] = useState<VendorRow[]>([]);
+  const [suppliers, setSuppliers] = useState<SupplierOption[]>([]);
 
   const [
     editing,
@@ -697,6 +706,7 @@ export function AdminProducts() {
             productsResult,
             categoriesResult,
             vendorsResult,
+            suppliersResult,
             settings,
           ] =
             await Promise.all([
@@ -727,15 +737,11 @@ export function AdminProducts() {
                 ),
 
               supabase
-                .from(
-                  "vendors",
-                )
-                .select(
-                  "id,user_id,name,city,phone,logo_url,description,is_active,account_enabled",
-                )
-                .order(
-                  "name",
-                ),
+                .from("vendors")
+                .select("id,user_id,name,city,phone,logo_url,description,is_active,account_enabled")
+                .order("name"),
+
+              supabase.from("suppliers" as never).select("id,name,city,supply_model,is_active").order("name"),
 
               fetchSettings().catch(
                 () => null,
@@ -754,11 +760,9 @@ export function AdminProducts() {
             throw categoriesResult.error;
           }
 
-          if (
-            vendorsResult.error
-          ) {
-            throw vendorsResult.error;
-          }
+          if (vendorsResult.error) throw vendorsResult.error;
+          if (suppliersResult.error) throw suppliersResult.error;
+          setSuppliers((suppliersResult.data ?? []) as unknown as SupplierOption[]);
 
           setProducts(
             (
@@ -1115,9 +1119,11 @@ export function AdminProducts() {
         category_id:
           values.category_id,
 
-        vendor_id:
-          values.vendor_id ||
-          null,
+        vendor_id: values.vendor_id || null,
+        supplier_id: values.supplier_id || null,
+        supply_model: values.supply_model,
+        supplier_cost: values.supplier_cost > 0 ? Number(values.supplier_cost) : null,
+        profit_share_percentage: values.supply_model === "profit_share" ? Number(values.profit_share_percentage || 50) : null,
 
         description:
           values.description.trim(),
@@ -2313,8 +2319,24 @@ export function AdminProducts() {
                       </div>
                     </section>
 
+                    <Field label="مورد التوريد الداخلي">
+                      <select className={inputCls} {...form.register("supplier_id")}>
+                        <option value="">بدون ربط بمورد</option>
+                        {suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name} — {supplier.city}{!supplier.is_active ? " — موقوف" : ""}</option>)}
+                      </select>
+                    </Field>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Field label="نموذج التوريد">
+                        <select className={inputCls} {...form.register("supply_model")}><option value="wholesale">سعر جملة محدد</option><option value="profit_share">مشاركة صافي الربح</option></select>
+                      </Field>
+                      <Field label="تكلفة المورد (ريال يمني)">
+                        <input type="number" min="0" step="0.01" className={inputCls} {...form.register("supplier_cost", { valueAsNumber: true })} />
+                      </Field>
+                      {form.watch("supply_model") === "profit_share" ? <Field label="نسبة حصة المورد من صافي الربح (%)"><input type="number" min="0" max="100" className={inputCls} {...form.register("profit_share_percentage", { valueAsNumber: true })} /></Field> : null}
+                    </div>
+                    <p className="text-[10px] leading-5 text-muted-foreground">تُحفظ بيانات المورد للتشغيل الداخلي فقط. نسبة المشاركة الافتراضية 50%، ولا يتم احتساب صافي الربح قبل تحديد مصاريف الطلب الفعلية.</p>
                     <Field
-                      label="اختر التاجر المورد"
+                      label="حساب تاجر قديم (للتوافق فقط)"
                       error={
                         form
                           .formState
